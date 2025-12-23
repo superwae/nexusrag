@@ -1,0 +1,55 @@
+# Vector DB SDKs
+pinecone>=2.0.0
+qdrant-client>=1.7.0
+azure-kusto-data>=5.0.0
+azure-kusto-ingest>=5.0.0
+azure-identity>=1.25.0
+azure-storage-blob>=12.0.0
+
+# Core
+openai>=1.3.0
+google-generativeai>=0.3.0
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-google-genai>=2.0.0
+flask>=3.0.0
+flask-cors>=4.0.0
+python-dotenv>=1.0.0
+notion-client>=2.2.1
+
+# Document loaders
+pypdf>=4.2.0
+python-docx>=1.1.0
+pandas>=2.2.2
+werkzeug>=3.0.0
+striprtf>=0.0.22
+beautifulsoup4>=4.12.0
+
+# Authentication & Security
+pyjwt>=2.8.0
+bcrypt>=4.1.0
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.9
+alembic>=1.12.0
+flask-limiter>=3.5.0
+email-validator>=2.1.0
+sendgrid>=6.11.0
+cryptography>=41.0.0
+pycryptodome>=3.19.0
+
+# Enhanced RAG Components
+rank-bm25>=0.2.2              # BM25 keyword search
+sentence-transformers>=2.2.0   # Cross-encoder reranking
+scikit-learn>=1.3.0           # Similarity calculations
+numpy>=2.0.0                  # Numeric operations
+
+# PDF Generation (Pure Python - no system dependencies)
+reportlab>=4.0.0              # PDF generation library
+
+# HTTP & Requests
+requests>=2.31.0              # HTTP library
+
+# Deep Learning (dependencies for sentence-transformers)
+torch>=2.0.0                  # PyTorch (CPU or CUDA version)
+transformers>=4.40.0          # Hugging Face transformers
+huggingface-hub>=0.20.0       # Hugging Face model hub

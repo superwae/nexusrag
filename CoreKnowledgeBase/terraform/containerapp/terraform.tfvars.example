@@ -1,0 +1,61 @@
+# Example terraform.tfvars file
+# Copy this to terraform.tfvars and fill in your sensitive values
+
+# Resource Configuration
+resource_group_name             = "rag-app-rg"
+container_app_environment_name  = "rag-app-env"
+container_app_name              = "rag-app"
+container_registry_name         = "youmnaragacr"
+container_registry_rg           = "rag-app-rg"
+
+# Image Configuration
+image_name = "rag-app"
+image_tag  = "latest"
+
+# Scaling Configuration
+min_replicas = 1
+max_replicas = 5
+
+# Application Configuration
+current_database        = "qdrant"
+index_name             = "test-ingestion"
+embedding_model        = "text-embedding-3-large"
+embedding_dimension    = "3072"
+default_llm_provider   = "openai"
+chunk_size             = "500"
+chunk_overlap          = "200"
+default_top_k          = "10"
+skip_startup_ingestion = "true"
+
+# Sensitive Variables (replace with actual values)
+openai_api_key              = "your-openai-api-key"
+notion_api_key              = "your-notion-api-key"
+qdrant_url                  = "http://youmna-qdrant.uaenorth.azurecontainer.io:6333"
+postgres_connection_string  = "postgresql://user:pass@host:5432/db?sslmode=require"
+
+# JWT Configuration (SENSITIVE)
+jwt_secret_key = "your-super-secret-jwt-key-at-least-32-characters-long"
+
+# JWT Settings (Not Sensitive)
+jwt_access_token_expires_minutes = "30"      # 30 minutes
+jwt_refresh_token_expires_days   = "10"      # 10 days
+bcrypt_log_rounds                = "12"
+password_min_length              = "8"
+max_refresh_tokens_per_user      = "5"
+
+# SendGrid Configuration (SENSITIVE)
+sendgrid_api_key = "SG.your-sendgrid-api-key"
+
+# Email Settings (Not Sensitive)
+email_from_address = "waelsalameh255@gmail.com"
+email_from_name    = "CoreKnowledgeBase"
+frontend_url       = "https://youmnagpt-dufbaghdfng4g8au.z01.azurefd.net"
+
+# Rate Limiting Configuration (Not Sensitive)
+rate_limit_enabled     = "true"
+rate_limit_per_minute  = "100"
+rate_limit_per_hour    = "1000"
+rate_limit_per_day     = "10000"
+
+# Admin Config Encryption (SENSITIVE - must match frontend)
+admin_config_secret = "admin-config-secret-key-2024"

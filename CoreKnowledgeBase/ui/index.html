@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG System - Modular</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🔍 RAG Question Answering System</h1>
+      <p class="subtitle">
+        Ask questions about your documents (SQL, PDF, DOCX, JSON, TXT) - Modular
+        Architecture
+      </p>
+
+      <!-- Database Switcher -->
+      <div class="database-switcher">
+        <label for="databaseSelect">📊 Database:</label>
+        <select id="databaseSelect" onchange="switchDatabase()">
+          <option value="">Loading...</option>
+        </select>
+        <span id="dbStatus" class="db-status"></span>
+      </div>
+
+      <!-- Query Section -->
+      <div class="query-section">
+        <h2>💬 Ask Questions</h2>
+        <div class="form-group">
+          <input
+            type="text"
+            id="question"
+            placeholder="e.g., What is the vacation policy? or Generate SQL to update user records"
+          />
+        </div>
+        <button onclick="askQuestion()">Ask Question</button>
+        <div id="result"></div>
+      </div>
+
+      <!-- File Upload Section -->
+      <div class="upload-section">
+        <h2>📁 Upload Documents</h2>
+        <div class="form-group">
+          <input
+            type="file"
+            id="fileInput"
+            multiple
+            accept=".pdf,.docx,.doc,.txt,.json,.csv,.sql"
+          />
+          <button onclick="uploadFiles()" id="uploadBtn">Upload Files</button>
+        </div>
+        <div id="uploadResult"></div>
+      </div>
+
+      <!-- Divider -->
+      <hr class="section-divider" />
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,228 @@
+{
+  "timestamp": "2025-10-11T16:59:39.197761",
+  "batch_type": "multiple_questions",
+  "total_questions": 3,
+  "databases_tested": [
+    "pinecone",
+    "qdrant",
+    "azure"
+  ],
+  "total_batch_time": 20586.39,
+  "summary": {
+    "pinecone": {
+      "questions_tested": 3,
+      "avg_query_time": 1061.5,
+      "min_query_time": 1038.17,
+      "max_query_time": 1098.97,
+      "avg_top_score": 0.442,
+      "avg_avg_score": 0.423,
+      "avg_results_count": 5.0,
+      "total_results": 15
+    },
+    "qdrant": {
+      "questions_tested": 3,
+      "avg_query_time": 1.28,
+      "min_query_time": 1.17,
+      "max_query_time": 1.41,
+      "avg_top_score": 0.0,
+      "avg_avg_score": 0.0,
+      "avg_results_count": 0.0,
+      "total_results": 0
+    },
+    "azure": {
+      "questions_tested": 3,
+      "avg_query_time": 958.31,
+      "min_query_time": 788.97,
+      "max_query_time": 1171.42,
+      "avg_top_score": 0.421,
+      "avg_avg_score": 0.415,
+      "avg_results_count": 5.0,
+      "total_results": 15
+    }
+  },
+  "question_results": [
+    {
+      "question": "what is the mobile app that talking about teh diabites",
+      "embedding_time": 680.39,
+      "total_benchmark_time": 5747.79,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1098.97,
+          "results_count": 5,
+          "similarity_scores": [
+            0.613,
+            0.611,
+            0.6,
+            0.594,
+            0.536
+          ],
+          "sources": [
+            "Final__Report.pdf",
+            "Final__Report.pdf",
+            "Final__Report.pdf",
+            "Final__Report.pdf",
+            "Final__Report.pdf"
+          ],
+          "top_score": 0.613,
+          "avg_score": 0.591
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 1.17,
+          "results_count": 0,
+          "similarity_scores": [],
+          "sources": [],
+          "top_score": 0,
+          "avg_score": 0
+        },
+        {
+          "database": "azure",
+          "status": "success",
+          "query_time": 914.53,
+          "results_count": 5,
+          "similarity_scores": [
+            0.613,
+            0.613,
+            0.613,
+            0.613,
+            0.612
+          ],
+          "sources": [
+            "Final__Report.pdf",
+            "Final__Report.pdf",
+            "Final__Report.pdf",
+            "Final__Report.pdf",
+            "Final__Report.pdf"
+          ],
+          "top_score": 0.613,
+          "avg_score": 0.613
+        }
+      ]
+    },
+    {
+      "question": "Who the superior",
+      "embedding_time": 589.48,
+      "total_benchmark_time": 5758.36,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1047.35,
+          "results_count": 5,
+          "similarity_scores": [
+            0.281,
+            0.264,
+            0.262,
+            0.244,
+            0.242
+          ],
+          "sources": [
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf"
+          ],
+          "top_score": 0.281,
+          "avg_score": 0.258
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 1.27,
+          "results_count": 0,
+          "similarity_scores": [],
+          "sources": [],
+          "top_score": 0,
+          "avg_score": 0
+        },
+        {
+          "database": "azure",
+          "status": "success",
+          "query_time": 1171.42,
+          "results_count": 5,
+          "similarity_scores": [
+            0.267,
+            0.267,
+            0.267,
+            0.267,
+            0.209
+          ],
+          "sources": [
+            "vector_DB_breakdown.docx",
+            "vector_DB_breakdown.docx",
+            "vector_DB_breakdown.docx",
+            "vector_DB_breakdown.docx",
+            "pma_deletion_script_physical deletion.sql"
+          ],
+          "top_score": 0.267,
+          "avg_score": 0.256
+        }
+      ]
+    },
+    {
+      "question": "what is the labor law",
+      "embedding_time": 587.23,
+      "total_benchmark_time": 5219.15,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1038.17,
+          "results_count": 5,
+          "similarity_scores": [
+            0.431,
+            0.419,
+            0.417,
+            0.416,
+            0.413
+          ],
+          "sources": [
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf"
+          ],
+          "top_score": 0.431,
+          "avg_score": 0.419
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 1.41,
+          "results_count": 0,
+          "similarity_scores": [],
+          "sources": [],
+          "top_score": 0,
+          "avg_score": 0
+        },
+        {
+          "database": "azure",
+          "status": "success",
+          "query_time": 788.97,
+          "results_count": 5,
+          "similarity_scores": [
+            0.383,
+            0.382,
+            0.379,
+            0.378,
+            0.355
+          ],
+          "sources": [
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf"
+          ],
+          "top_score": 0.383,
+          "avg_score": 0.375
+        }
+      ]
+    }
+  ]
+}

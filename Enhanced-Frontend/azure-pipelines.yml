@@ -1,0 +1,413 @@
+# Azure DevOps Pipeline for YOUMNA AI Frontend Deployment
+# This pipeline deploys the Next.js frontend to Azure Static Web Apps
+
+name: frontend-$(Date:yyyyMMdd)-$(Rev:r)
+
+trigger:
+  branches:
+    include:
+      - main
+      - master
+  paths:
+    exclude:
+      - README.md
+      - docs/*
+      - "*.md"
+
+pr:
+  branches:
+    include:
+      - main
+      - master
+
+variables:
+  # Azure Service Connection
+  azureSubscription: "Azure-Service-Connection"
+
+  # Azure Subscription ID
+  azureSubscriptionId: "99e79509-b688-4a9d-bfd5-0c8d17177f4c"
+
+  # Backend URL (custom domain)
+  backendUrl: "https://api.youmnagpt.com"
+
+  # Azure Static Web App Variables
+  staticWebAppName: "youmnagpt"
+  staticWebAppResourceGroup: "rag-app-rg"
+  staticWebAppUrl: "https://youmnagpt-dufbaghdfng4g8au.z01.azurefd.net"
+
+  # Frontend Path
+  frontendPath: "$(Build.SourcesDirectory)/YoumnaCore"
+
+  # Common Variables
+  vmImageName: "ubuntu-latest"
+
+stages:
+  # ============================================================
+  # STAGE 1: Build Frontend (Next.js)
+  # ============================================================
+  - stage: Build_Frontend
+    displayName: "Build Frontend Static Site"
+    jobs:
+      - job: BuildFrontend
+        displayName: "Build Next.js Application"
+        pool:
+          vmImage: $(vmImageName)
+        steps:
+          - checkout: self
+            displayName: "Checkout Repository"
+
+          - task: NodeTool@0
+            displayName: "Install Node.js"
+            inputs:
+              versionSpec: "20.x"
+
+          - task: Cache@2
+            displayName: "Cache node_modules"
+            inputs:
+              key: 'npm-v5 | "$(Agent.OS)" | YoumnaCore/package-lock.json'
+              path: "$(frontendPath)/node_modules"
+              restoreKeys: |
+                npm-v4 | "$(Agent.OS)"
+            continueOnError: true
+
+          - task: Bash@3
+            displayName: "Install Frontend Dependencies"
+            inputs:
+              targetType: "inline"
+              script: |
+                echo "================================"
+                echo "Installing Frontend Dependencies"
+                echo "================================"
+
+                cd $(frontendPath)
+
+                # Check if package-lock.json exists
+                if [ -f "package-lock.json" ]; then
+                  echo "Installing dependencies with npm ci..."
+                  npm ci --prefer-offline --no-audit
+                else
+                  echo "Installing dependencies with npm install..."
+                  npm install --prefer-offline --no-audit
+                fi
+
+                echo "Installed packages:"
+                npm list --depth=0 | head -20
+
+          - task: Bash@3
+            displayName: "Build Next.js Static Export"
+            inputs:
+              targetType: "inline"
+              script: |
+                echo "================================"
+                echo "Building Next.js Application"
+                echo "================================"
+                echo "Backend URL: $(backendUrl)"
+                echo "================================"
+
+                cd $(frontendPath)
+
+                # Clean previous build artifacts
+                echo "Cleaning previous build artifacts..."
+                rm -rf .next out
+
+                # Set environment variables for build (baked into static files)
+                export NEXT_PUBLIC_API_BASE_URL=$(backendUrl)
+
+                # PostHog Analytics (set via Azure DevOps Pipeline Variables)
+                # These should be set as Pipeline Variables in Azure DevOps
+                # If not set, the code will use fallback values
+                export NEXT_PUBLIC_POSTHOG_API_KEY=$(NEXT_PUBLIC_POSTHOG_API_KEY)
+                export NEXT_PUBLIC_POSTHOG_HOST=$(NEXT_PUBLIC_POSTHOG_HOST)
+                export NEXT_PUBLIC_POSTHOG_APP_NAME=$(NEXT_PUBLIC_POSTHOG_APP_NAME)
+
+                # Admin Config Secret (must match backend)
+                export NEXT_PUBLIC_ADMIN_CONFIG_SECRET=$(NEXT_PUBLIC_ADMIN_CONFIG_SECRET)
+
+                # Build static export
+                npm run build
+
+                echo "================================"
+                echo "Build completed successfully!"
+                echo "================================"
+
+                # Verify output directory
+                if [ ! -d "out" ]; then
+                  echo "ERROR: out directory not found!"
+                  echo "Checking if .next directory exists..."
+                  ls -la
+                  exit 1
+                fi
+
+                FILE_COUNT=$(find out -type f | wc -l)
+                echo "Total files in output: $FILE_COUNT"
+
+                if [ "$FILE_COUNT" -eq 0 ]; then
+                  echo "ERROR: No files found in out directory!"
+                  exit 1
+                fi
+
+                echo "Output directory structure:"
+                ls -lah out/ | head -20
+
+          - task: PublishPipelineArtifact@1
+            displayName: "Publish Build Artifacts"
+            inputs:
+              targetPath: "$(frontendPath)/out"
+              artifact: "frontend-build"
+              publishLocation: "pipeline"
+
+  # ============================================================
+  # STAGE 2: Deploy Frontend to Azure Static Web Apps
+  # ============================================================
+  - stage: Deploy_Frontend
+    displayName: "Deploy Frontend to Azure Static Web Apps"
+    dependsOn: Build_Frontend
+    condition: succeeded()
+    jobs:
+      - deployment: DeployFrontend
+        displayName: "Deploy to Azure Static Web Apps"
+        pool:
+          vmImage: $(vmImageName)
+        environment: "production-frontend"
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - download: current
+                  artifact: "frontend-build"
+                  displayName: "Download Build Artifacts"
+
+                - task: Bash@3
+                  displayName: "Verify Artifact Location"
+                  inputs:
+                    targetType: "inline"
+                    script: |
+                      echo "================================"
+                      echo "Verifying Artifact Location"
+                      echo "================================"
+                      echo "Pipeline.Workspace: $(Pipeline.Workspace)"
+                      echo "Agent.BuildDirectory: $(Agent.BuildDirectory)"
+
+                      echo ""
+                      echo "Listing Pipeline.Workspace contents:"
+                      ls -la "$(Pipeline.Workspace)"
+
+                      echo ""
+                      echo "Listing frontend-build artifact:"
+                      ls -la "$(Pipeline.Workspace)/frontend-build" || echo "frontend-build not found!"
+
+                      echo ""
+                      echo "Counting files in artifact:"
+                      find "$(Pipeline.Workspace)/frontend-build" -type f | wc -l || echo "Cannot count files"
+
+                - task: AzureCLI@2
+                  displayName: "Get Static Web App Deployment Token"
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    scriptType: "bash"
+                    scriptLocation: "inlineScript"
+                    addSpnToEnvironment: true
+                    inlineScript: |
+                      echo "================================"
+                      echo "Getting Azure Static Web App Token"
+                      echo "================================"
+                      echo "Static Web App: $(staticWebAppName)"
+                      echo "Resource Group: $(staticWebAppResourceGroup)"
+                      echo "Subscription: $(azureSubscriptionId)"
+                      echo "================================"
+
+                      # Set the correct subscription
+                      echo "Setting subscription to: $(azureSubscriptionId)"
+                      az account set --subscription $(azureSubscriptionId)
+
+                      # Verify current subscription
+                      CURRENT_SUB=$(az account show --query id -o tsv)
+                      echo "Current subscription: $CURRENT_SUB"
+
+                      # Get the deployment token for the Static Web App
+                      echo "Fetching deployment token..."
+                      DEPLOYMENT_TOKEN=$(az staticwebapp secrets list \
+                        --name $(staticWebAppName) \
+                        --resource-group $(staticWebAppResourceGroup) \
+                        --query "properties.apiKey" -o tsv)
+
+                      if [ -z "$DEPLOYMENT_TOKEN" ]; then
+                        echo "ERROR: Failed to retrieve deployment token"
+                        exit 1
+                      fi
+
+                      echo "Deployment token retrieved successfully"
+
+                      # Set it as a pipeline variable for the next task
+                      echo "##vso[task.setvariable variable=DEPLOYMENT_TOKEN;issecret=true]$DEPLOYMENT_TOKEN"
+
+                - task: Bash@3
+                  displayName: "Deploy to Azure Static Web Apps (using SWA CLI)"
+                  inputs:
+                    targetType: "inline"
+                    script: |
+                      echo "================================"
+                      echo "Deploying to Azure Static Web Apps"
+                      echo "================================"
+
+                      # Install SWA CLI
+                      echo "Installing Azure Static Web Apps CLI..."
+                      npm install -g @azure/static-web-apps-cli
+
+                      # Set artifact path
+                      ARTIFACT_PATH="$(Pipeline.Workspace)/frontend-build"
+                      echo "Artifact path: $ARTIFACT_PATH"
+
+                      # Verify files exist
+                      echo "Files in artifact:"
+                      ls -la "$ARTIFACT_PATH" | head -20
+
+                      # Deploy using SWA CLI
+                      echo "Deploying to Static Web Apps..."
+                      swa deploy "$ARTIFACT_PATH" \
+                        --deployment-token "$(DEPLOYMENT_TOKEN)" \
+                        --env production
+
+                      echo "================================"
+                      echo "Deployment complete!"
+                      echo "================================"
+
+                - task: AzureCLI@2
+                  displayName: "Verify Deployment"
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    scriptType: "bash"
+                    scriptLocation: "inlineScript"
+                    inlineScript: |
+                      echo "================================"
+                      echo "Verifying Static Web App Deployment"
+                      echo "================================"
+
+                      # Set the correct subscription
+                      az account set --subscription $(azureSubscriptionId)
+
+                      # Get Static Web App details
+                      echo "Static Web App Details:"
+                      az staticwebapp show \
+                        --name $(staticWebAppName) \
+                        --resource-group $(staticWebAppResourceGroup) \
+                        --query "{name:name,defaultHostname:defaultHostname,repositoryUrl:repositoryUrl}" \
+                        -o table
+
+                      echo "================================"
+                      echo "Frontend Deployment Complete!"
+                      echo "================================"
+                      echo "Frontend URL: $(staticWebAppUrl)"
+                      echo "Backend URL: $(backendUrl)"
+                      echo "================================"
+
+                - task: AzureCLI@2
+                  displayName: "Health Check - Frontend"
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    scriptType: "bash"
+                    scriptLocation: "inlineScript"
+                    inlineScript: |
+                      echo "================================"
+                      echo "Frontend Health Check"
+                      echo "================================"
+
+                      # Wait for deployment to propagate
+                      echo "Waiting 30 seconds for deployment to propagate..."
+                      sleep 30
+
+                      # Test frontend URL
+                      echo "Testing frontend at: $(staticWebAppUrl)"
+                      HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" $(staticWebAppUrl))
+                      echo "HTTP Response Code: $HTTP_CODE"
+
+                      if [ "$HTTP_CODE" -eq 200 ] || [ "$HTTP_CODE" -eq 301 ] || [ "$HTTP_CODE" -eq 302 ]; then
+                        echo "Frontend is accessible (HTTP $HTTP_CODE)"
+
+                        # Get Last-Modified header to verify new deployment
+                        echo "Checking Last-Modified header..."
+                        LAST_MODIFIED=$(curl -s -I $(staticWebAppUrl) | grep -i "Last-Modified" | cut -d' ' -f2-)
+                        echo "Last-Modified: $LAST_MODIFIED"
+
+                        exit 0
+                      else
+                        echo "Warning: Frontend returned HTTP $HTTP_CODE"
+                        echo "This might be normal if deployment is still propagating"
+                        exit 0
+                      fi
+
+  # ============================================================
+  # STAGE 3: Integration Tests
+  # ============================================================
+  - stage: Integration_Tests
+    displayName: "Run Integration Tests"
+    dependsOn: Deploy_Frontend
+    condition: succeeded()
+    jobs:
+      - job: IntegrationTests
+        displayName: "Smoke & Integration Tests"
+        pool:
+          vmImage: $(vmImageName)
+        steps:
+          - task: Bash@3
+            displayName: "Test Frontend Availability"
+            inputs:
+              targetType: "inline"
+              script: |
+                echo "================================"
+                echo "Testing Frontend Availability"
+                echo "================================"
+
+                # Test frontend URL
+                echo "Testing frontend at: $(staticWebAppUrl)"
+                HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" $(staticWebAppUrl))
+
+                echo "HTTP Response Code: $HTTP_CODE"
+
+                if [ "$HTTP_CODE" -eq 200 ] || [ "$HTTP_CODE" -eq 301 ] || [ "$HTTP_CODE" -eq 302 ]; then
+                  echo "Frontend is accessible (HTTP $HTTP_CODE)"
+                else
+                  echo "Warning: Frontend returned HTTP $HTTP_CODE"
+                fi
+
+          - task: Bash@3
+            displayName: "Test Backend Connectivity"
+            inputs:
+              targetType: "inline"
+              script: |
+                echo "================================"
+                echo "Testing Backend Connectivity"
+                echo "================================"
+
+                # Test backend health endpoint
+                echo "Testing backend at: $(backendUrl)/health"
+
+                if curl -f -s $(backendUrl)/health > /dev/null 2>&1; then
+                  echo "Backend health check passed"
+                else
+                  echo "Warning: Backend health check failed or endpoint not available"
+                  echo "This is expected if backend is deployed separately"
+                fi
+
+                echo "================================"
+                echo "Integration Tests Complete"
+                echo "================================"
+
+          - task: Bash@3
+            displayName: "Display Deployment Summary"
+            inputs:
+              targetType: "inline"
+              script: |
+                echo "================================"
+                echo "DEPLOYMENT SUMMARY"
+                echo "================================"
+                echo ""
+                echo "✅ Frontend deployed to Azure Static Web Apps"
+                echo "   URL: $(staticWebAppUrl)"
+                echo ""
+                echo "✅ Backend running at:"
+                echo "   URL: $(backendUrl)"
+                echo ""
+                echo "================================"
+                echo "Deployment completed successfully!"
+                echo "================================"

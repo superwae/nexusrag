@@ -1,0 +1,350 @@
+{
+  "timestamp": "2025-10-11T16:57:15.754593",
+  "batch_type": "multiple_questions",
+  "total_questions": 5,
+  "databases_tested": [
+    "pinecone",
+    "qdrant",
+    "azure"
+  ],
+  "total_batch_time": 33142.35,
+  "summary": {
+    "pinecone": {
+      "questions_tested": 5,
+      "avg_query_time": 1013.99,
+      "min_query_time": 865.98,
+      "max_query_time": 1317.13,
+      "avg_top_score": 0.338,
+      "avg_avg_score": 0.311,
+      "avg_results_count": 5.0,
+      "total_results": 25
+    },
+    "qdrant": {
+      "questions_tested": 5,
+      "avg_query_time": 1.08,
+      "min_query_time": 1.04,
+      "max_query_time": 1.13,
+      "avg_top_score": 0.0,
+      "avg_avg_score": 0.0,
+      "avg_results_count": 0.0,
+      "total_results": 0
+    },
+    "azure": {
+      "questions_tested": 5,
+      "avg_query_time": 937.43,
+      "min_query_time": 876.71,
+      "max_query_time": 1126.38,
+      "avg_top_score": 0.45,
+      "avg_avg_score": 0.419,
+      "avg_results_count": 5.0,
+      "total_results": 25
+    }
+  },
+  "question_results": [
+    {
+      "question": "What is the vacation policy?",
+      "embedding_time": 575.84,
+      "total_benchmark_time": 6487.75,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1317.13,
+          "results_count": 5,
+          "similarity_scores": [
+            0.411,
+            0.398,
+            0.394,
+            0.379,
+            0.359
+          ],
+          "sources": [
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf"
+          ],
+          "top_score": 0.411,
+          "avg_score": 0.388
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 1.13,
+          "results_count": 0,
+          "similarity_scores": [],
+          "sources": [],
+          "top_score": 0,
+          "avg_score": 0
+        },
+        {
+          "database": "azure",
+          "status": "success",
+          "query_time": 878.86,
+          "results_count": 5,
+          "similarity_scores": [
+            0.307,
+            0.306,
+            0.305,
+            0.304,
+            0.287
+          ],
+          "sources": [
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf"
+          ],
+          "top_score": 0.307,
+          "avg_score": 0.302
+        }
+      ]
+    },
+    {
+      "question": "Show me SQL scripts for table deletion",
+      "embedding_time": 800.02,
+      "total_benchmark_time": 5178.87,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 902.62,
+          "results_count": 5,
+          "similarity_scores": [
+            0.307,
+            0.307,
+            0.19,
+            0.182,
+            0.18
+          ],
+          "sources": [
+            "notion",
+            "notion",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf"
+          ],
+          "top_score": 0.307,
+          "avg_score": 0.233
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 1.06,
+          "results_count": 0,
+          "similarity_scores": [],
+          "sources": [],
+          "top_score": 0,
+          "avg_score": 0
+        },
+        {
+          "database": "azure",
+          "status": "success",
+          "query_time": 891.54,
+          "results_count": 5,
+          "similarity_scores": [
+            0.488,
+            0.488,
+            0.488,
+            0.488,
+            0.488
+          ],
+          "sources": [
+            "pma_deletion_script_physical deletion (3).sql",
+            "pma_deletion_script__physical deletion.sql",
+            "pma_deletion_script_physical deletion.sql",
+            "pma_deletion_script_physical deletion (1).sql",
+            "pma_deletion_script_physical deletion (3).sql"
+          ],
+          "top_score": 0.488,
+          "avg_score": 0.488
+        }
+      ]
+    },
+    {
+      "question": "What are the PMA cleanup procedures?",
+      "embedding_time": 795.28,
+      "total_benchmark_time": 5407.47,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1006.33,
+          "results_count": 5,
+          "similarity_scores": [
+            0.4,
+            0.394,
+            0.393,
+            0.387,
+            0.379
+          ],
+          "sources": [
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf"
+          ],
+          "top_score": 0.4,
+          "avg_score": 0.39
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 1.04,
+          "results_count": 0,
+          "similarity_scores": [],
+          "sources": [],
+          "top_score": 0,
+          "avg_score": 0
+        },
+        {
+          "database": "azure",
+          "status": "success",
+          "query_time": 913.67,
+          "results_count": 5,
+          "similarity_scores": [
+            0.455,
+            0.455,
+            0.455,
+            0.455,
+            0.455
+          ],
+          "sources": [
+            "pma_cleanup_analysis_without_delete (2).sql",
+            "pma_cleanup_analysis_without_delete (3).sql",
+            "pma_cleanup_analysis_without_delete (2).sql",
+            "pma_cleanup_analysis_without_delete (1).sql",
+            "pma_cleanup_analysis_without_delete.sql"
+          ],
+          "top_score": 0.455,
+          "avg_score": 0.455
+        }
+      ]
+    },
+    {
+      "question": "What are the Meritain database scripts?",
+      "embedding_time": 722.86,
+      "total_benchmark_time": 4413.44,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 865.98,
+          "results_count": 5,
+          "similarity_scores": [
+            0.279,
+            0.266,
+            0.244,
+            0.241,
+            0.238
+          ],
+          "sources": [
+            "tmpuhykk5o6.pdf",
+            "Final__Report.pdf",
+            "Final__Report.pdf",
+            "Final__Report.pdf",
+            "notion"
+          ],
+          "top_score": 0.279,
+          "avg_score": 0.254
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 1.12,
+          "results_count": 0,
+          "similarity_scores": [],
+          "sources": [],
+          "top_score": 0,
+          "avg_score": 0
+        },
+        {
+          "database": "azure",
+          "status": "success",
+          "query_time": 1126.38,
+          "results_count": 5,
+          "similarity_scores": [
+            0.484,
+            0.484,
+            0.457,
+            0.457,
+            0.457
+          ],
+          "sources": [
+            "meritain_nhic_footer_update.sql",
+            "meritain_nhic_footer_update.sql",
+            "meritain_uhhs_tin_exclusion (1).sql",
+            "meritain_uhhs_tin_exclusion.sql",
+            "meritain_uhhs_tin_exclusion (1).sql"
+          ],
+          "top_score": 0.484,
+          "avg_score": 0.468
+        }
+      ]
+    },
+    {
+      "question": "Show me the PDN schema structure",
+      "embedding_time": 452.03,
+      "total_benchmark_time": 4291.42,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 977.9,
+          "results_count": 5,
+          "similarity_scores": [
+            0.293,
+            0.292,
+            0.292,
+            0.292,
+            0.271
+          ],
+          "sources": [
+            "Final__Report.pdf",
+            "notion",
+            "notion",
+            "Final__Report.pdf",
+            "Final__Report.pdf"
+          ],
+          "top_score": 0.293,
+          "avg_score": 0.288
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 1.04,
+          "results_count": 0,
+          "similarity_scores": [],
+          "sources": [],
+          "top_score": 0,
+          "avg_score": 0
+        },
+        {
+          "database": "azure",
+          "status": "success",
+          "query_time": 876.71,
+          "results_count": 5,
+          "similarity_scores": [
+            0.514,
+            0.514,
+            0.293,
+            0.292,
+            0.292
+          ],
+          "sources": [
+            "pma_deletion_script__physical deletion.sql",
+            "pma_deletion_script__physical deletion.sql",
+            "Final__Report.pdf",
+            "Final__Report.pdf",
+            "Final__Report.pdf"
+          ],
+          "top_score": 0.514,
+          "avg_score": 0.381
+        }
+      ]
+    }
+  ]
+}

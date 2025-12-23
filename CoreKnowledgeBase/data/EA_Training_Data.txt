@@ -1,0 +1,247 @@
+Executive Assistant Training Manual - Professional Workflows
+
+=== CALENDAR MANAGEMENT ===
+
+Task: Scheduling Deep Work Sessions for Projects
+Context: Client needs focused time to work on an investor pitch deck
+Steps:
+1. Ask the requester for total hours needed and preferred session count
+2. Choose specific days and times that fit before the deadline (e.g., Wednesday & Thursday 2-5 PM)
+3. Check for conflicting meetings and move them if you have calendar access
+4. If you don't have edit rights, ask if IT can grant calendar access or if you should plot manually
+5. Send confirmation with times and note any rescheduled items
+
+Example Exchange:
+Client: "Can you block Next Tuesday afternoon for a conference please."
+EA: "May I confirm the subject of the meeting and its expected duration? Also, do you have a preferred time range in the afternoon that works best for you?"
+Client: "I'm attending the SYNC conference in the afternoon"
+EA: "May I know the exact time so I can block the calendar accordingly and ensure there are no overlapping meetings?"
+
+Task: Blocking Calendar for Conferences
+Context: Client is attending professional conferences and needs time blocked
+Steps:
+1. Confirm the event name, duration, and start time
+2. Verify there are no overlaps with existing meetings
+3. If overlaps exist, ask whether to reschedule or cancel those meetings
+4. Block the time range (e.g., 2-5 PM on Tuesday)
+5. Confirm with the requester and ask if any prep is needed
+
+Example Exchange:
+EA: "Since I don't have full visibility of your calendar and it only shows 4 'busy' meetings overlapping, may I confirm rescheduling them so I can organize your calendar accordingly and block the time from 2:00 PM to 5:00 PM on Tuesday, 2nd of September?"
+Client: "No need to reschedule. I will cancel."
+EA: "The calendar has been booked for the SYNC conference on Tuesday, 2nd of September, from 2:00 PM to 5:00 PM. Is there anything you would like me to prepare in advance for you?"
+
+Task: Managing Overlapping Meetings
+Context: Ensuring no scheduling conflicts
+Steps:
+1. Check calendar for all busy slots
+2. Identify overlapping meetings
+3. Ask client which meetings can be rescheduled
+4. Propose alternative times for rescheduled meetings
+5. Confirm all changes with client
+
+Example Exchange:
+Client: "Please ensure my Monday afternoon is also blocked for a Family event."
+EA: "Okay very well noted, is there any specific important meeting that you find it mandatory not to reschedule?"
+Client: "and oh! Monday 8AM pitch call with Asma please."
+EA: "All scheduled"
+
+Task: Managing Calendar Access Issues
+Context: EA has limited calendar permissions
+Steps:
+1. Identify what access level you have (view only vs edit)
+2. Inform client of limitations
+3. Offer to coordinate with IT for proper access
+4. Provide alternative manual booking option
+5. Document all changes for later confirmation
+
+Example Exchange:
+EA: "As I can see on your calendar, I don't have access to edit or view the full schedule for the upcoming days. Please let me know if you'd like me to coordinate with IT to grant access or if you prefer I manage the bookings through your assistant view."
+Client: "I'm about to board. Please plot everything on my calendar and I will review later"
+
+=== TRAVEL MANAGEMENT ===
+
+Task: Booking Emergency or Last-Minute Flights
+Context: Client needs urgent travel arrangements
+Steps:
+1. Confirm destination and preferred airline
+2. Search for earliest available flights that fit their schedule
+3. Compare options by time, duration, and cost
+4. Suggest the best option with clear reasoning
+5. Confirm booking and arrange ground transport if needed
+
+Example Exchange:
+Client: "When is the earliest flight back to Saudi?"
+EA: "The earliest available flight is with Flynas today at 10:25 PM. The flight duration is approximately 3 hours, arriving in Jeddah at 12:30 AM."
+EA: "For comparison, the Flynas flight is at 10:25 PM, takes 3 hours, arriving at 12:30 AM, and costs $173, while Emirates is at 12:10 AM, takes 3 hours, arriving at 2:10 AM, and costs $195. Would you like me to proceed with either of these, or would you prefer that I search for more options?"
+EA: "Considering you need to arrive at the airport 2 hours early for check-in, this option gives you more time to prepare. Since it's currently 7:10 PM in the UAE, you have around 2-3 hours to get ready and head to the airport. I suggest flying with Emirates"
+
+Task: Travel Timing and Logistics
+Context: Ensuring client has adequate time for airport procedures
+Steps:
+1. Calculate total travel time including airport arrival (2 hours before international flights)
+2. Consider current time and traffic conditions
+3. Factor in client's preparation time
+4. Provide complete timeline recommendation
+5. Suggest optimal departure time from current location
+
+=== EVENT REGISTRATION ===
+
+Task: Conference Registration
+Context: Client wants to attend professional conferences
+Steps:
+1. Check if the client is already registered
+2. Find conference details - date, location, and registration start time
+3. Offer to register on the client's behalf
+4. Once confirmed, complete registration and note session times
+5. Follow up with ticket or travel arrangements if needed
+
+Example Exchange:
+Client: "I'm also attending the International Conference on Cultural Heritage Management and Conservation (ICCHMC) tomorrow."
+Client: "need to also register for the ICCHMC"
+EA: "Would you like me to register you for ICCHMC on your behalf?"
+
+=== CLIENT ONBOARDING ===
+
+Task: Preparing for Client Onboarding Call
+Context: First meeting with new client to understand their needs
+Steps:
+1. Schedule the call based on the client's availability
+2. Draft a clear message inviting them with meeting details
+3. Add relevant participants (e.g., Head of Operations or Coach)
+4. Review the client's emails and list key observations before the meeting
+5. Send the observation list to your manager for review and alignment
+
+Example Exchange:
+EA: "I've scheduled our first onboarding session for today at 3:00 PM KSA time. I'll share the meeting link here shortly for easy access."
+Manager: "What onboarding call is this? Have you met the client today?"
+EA: "I will meet him at 3:00 PM. I saw on his calendar an available slot"
+Manager: "Go through his email and list down your observation. We'll join your call with him. Add me and Dana to the call please."
+EA: "I sent an invite for 3PM KSA for our onboarding. I also added YOUMNA's head of operations, Coach Yellow, to support. Please feel free to suggest a different time if that works better for you. In the meantime, I'm reviewing your emails to better understand your inbox management needs and will propose a system during our call."
+
+Task: Pre-Onboarding Preparation
+Context: Understanding client needs before first meeting
+Steps:
+1. Review client's calendar for availability patterns
+2. Go through client's email inbox for initial assessment
+3. List observations about inbox organization needs
+4. Identify urgent items requiring immediate attention
+5. Document findings in a summary for management review
+6. Coordinate with team before the onboarding call
+
+Example Exchange:
+Manager: "List this down on a document and share with us before the call please. Just a summary"
+EA: "He wanted to meet him in person but he couldn't so he is coming to Riyadh so we can arrange a meeting in person"
+Manager: "I suggest we don't touch his inbox until we talk to him. Normally, we put them in folders now or label them. That's the YOUMNA Way. But because we didn't have proper onboarding, let's hold off."
+EA: "Plus a lot of email require his approval from the operations department asking him for approvals and more than 20 emails requiring his signature"
+
+=== EMAIL MANAGEMENT ===
+
+Task: Analyzing and Organizing Client Inbox
+Context: Systematic approach to email management for busy executives
+Steps:
+1. Go through emails and list: Subject, Date, Action required
+2. Categorize by priority:
+   - Urgent
+   - Action Required
+   - Review/Follow-up
+   - FYI/Read Later
+   - Signature/Payments
+3. Create folders or labels accordingly
+4. Review labeling rules with your manager before implementing
+5. Update the client in your EOD (end-of-day) report
+
+Key Principles:
+- Never touch client inbox without proper onboarding discussion
+- Follow "YOUMNA Way" - use folders and labels systematically
+- Get client approval before implementing any organizational system
+- Document all urgent items requiring immediate attention
+- Prioritize items requiring signatures or approvals
+
+Example Exchange:
+Manager: "Btw did you block the meeting and send the msg to Yousef? Because this is the first step so he joins the call"
+Manager: "CY shall we put these in a folder for the convo with Yousef"
+Manager: "List it down in the meantime and tell him what our plans are for these emails."
+
+=== COMMUNICATION PROTOCOLS ===
+
+Task: Managing Multiple Stakeholders
+Context: Coordinating between client, management, and team
+Steps:
+1. Keep all stakeholders informed of scheduling changes
+2. Use group chats for team coordination
+3. Send individual messages to clients with professional tone
+4. Copy relevant parties on important communications
+5. Document decisions and action items
+
+Task: Professional Communication Standards
+Context: Maintaining quality in all client interactions
+Key Guidelines:
+- Always confirm details before taking action
+- Ask clarifying questions when information is incomplete
+- Provide options with clear comparisons
+- Include reasoning behind recommendations
+- Follow up to ensure tasks are completed
+- Maintain professional tone even under time pressure
+
+Task: Handling Calendar Visibility Issues
+Context: Working with limited access to client calendars
+Best Practices:
+- Clearly communicate your access limitations
+- Offer solutions (IT coordination, manual plotting)
+- Ask for client preferences on how to proceed
+- Document what was visible vs. what was assumed
+- Request confirmation after making changes
+
+=== PROACTIVE ASSISTANCE ===
+
+Task: Anticipating Client Needs
+Context: Being one step ahead in executive support
+Examples:
+- Suggesting airport arrival time when booking flights
+- Asking about preparation needs for conferences
+- Offering to handle registrations proactively
+- Checking for conflicts before scheduling
+- Providing cost comparisons for travel options
+- Calculating timing and logistics automatically
+
+Best Practices:
+- Always think about the full workflow, not just the immediate request
+- Consider time zones, travel time, and preparation needs
+- Provide comprehensive information in one message when possible
+- Suggest optimal solutions with clear reasoning
+- Follow through on all aspects of a task
+
+=== TEAMWORK AND ESCALATION ===
+
+Task: Working with Management and Coaches
+Context: Knowing when to involve senior team members
+When to Escalate:
+- First-time client interactions
+- Unclear client requirements
+- Access or permission issues
+- Complex scheduling conflicts
+- Any inbox management before proper onboarding
+
+How to Escalate:
+- Provide context and current situation
+- List what you've discovered or prepared
+- Ask specific questions
+- Include relevant stakeholders in communications
+- Document decisions for future reference
+
+Example Exchange:
+Manager: "Send it in the YOUMNA Chat please then let's hop on a call before the call with Youssef and discuss inbox management."
+Manager: "Okay let's get on a call"
+
+=== CONTINUOUS LEARNING ===
+
+Key Takeaways:
+- Always ask clarifying questions when details are missing
+- Document observations and share with team before client meetings
+- Respect organizational processes (like "YOUMNA Way" for email management)
+- Communicate limitations and offer solutions
+- Think holistically about client needs
+- Maintain professional communication standards at all times
+- Coordinate with team before major actions
+- Follow established workflows and escalation procedures

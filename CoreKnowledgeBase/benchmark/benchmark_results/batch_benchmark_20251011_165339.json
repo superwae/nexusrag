@@ -1,0 +1,229 @@
+{
+  "timestamp": "2025-10-11T16:53:39.312762",
+  "batch_type": "multiple_questions",
+  "total_questions": 5,
+  "databases_tested": [
+    "pinecone",
+    "qdrant"
+  ],
+  "total_batch_time": 18038.17,
+  "summary": {
+    "pinecone": {
+      "questions_tested": 5,
+      "avg_query_time": 1015.74,
+      "min_query_time": 868.85,
+      "max_query_time": 1309.21,
+      "avg_top_score": 0.371,
+      "avg_avg_score": 0.341,
+      "avg_results_count": 5.0,
+      "total_results": 25
+    },
+    "qdrant": {
+      "questions_tested": 5,
+      "avg_query_time": 1.47,
+      "min_query_time": 1.0,
+      "max_query_time": 2.57,
+      "avg_top_score": 0.0,
+      "avg_avg_score": 0.0,
+      "avg_results_count": 0.0,
+      "total_results": 0
+    }
+  },
+  "question_results": [
+    {
+      "question": "What is the vacation policy?",
+      "embedding_time": 1204.77,
+      "total_benchmark_time": 3162.33,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1309.21,
+          "results_count": 5,
+          "similarity_scores": [
+            0.411,
+            0.398,
+            0.394,
+            0.379,
+            0.359
+          ],
+          "sources": [
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf"
+          ],
+          "top_score": 0.411,
+          "avg_score": 0.388
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 2.57,
+          "results_count": 0,
+          "similarity_scores": [],
+          "sources": [],
+          "top_score": 0,
+          "avg_score": 0
+        }
+      ]
+    },
+    {
+      "question": "How many vacation days do employees get?",
+      "embedding_time": 552.81,
+      "total_benchmark_time": 1921.23,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 889.51,
+          "results_count": 5,
+          "similarity_scores": [
+            0.399,
+            0.391,
+            0.352,
+            0.347,
+            0.34
+          ],
+          "sources": [
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf"
+          ],
+          "top_score": 0.399,
+          "avg_score": 0.366
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 1.17,
+          "results_count": 0,
+          "similarity_scores": [],
+          "sources": [],
+          "top_score": 0,
+          "avg_score": 0
+        }
+      ]
+    },
+    {
+      "question": "What are the core working hours?",
+      "embedding_time": 346.39,
+      "total_benchmark_time": 1902.14,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 868.85,
+          "results_count": 5,
+          "similarity_scores": [
+            0.353,
+            0.33,
+            0.31,
+            0.304,
+            0.303
+          ],
+          "sources": [
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf"
+          ],
+          "top_score": 0.353,
+          "avg_score": 0.32
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 1.15,
+          "results_count": 0,
+          "similarity_scores": [],
+          "sources": [],
+          "top_score": 0,
+          "avg_score": 0
+        }
+      ]
+    },
+    {
+      "question": "What kind of pets are allowed in the office?",
+      "embedding_time": 401.69,
+      "total_benchmark_time": 2080.23,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1046.73,
+          "results_count": 5,
+          "similarity_scores": [
+            0.288,
+            0.24,
+            0.23,
+            0.22,
+            0.217
+          ],
+          "sources": [
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf"
+          ],
+          "top_score": 0.288,
+          "avg_score": 0.239
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 1.0,
+          "results_count": 0,
+          "similarity_scores": [],
+          "sources": [],
+          "top_score": 0,
+          "avg_score": 0
+        }
+      ]
+    },
+    {
+      "question": "What is the parental leave policy?",
+      "embedding_time": 462.14,
+      "total_benchmark_time": 1990.32,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 964.4,
+          "results_count": 5,
+          "similarity_scores": [
+            0.403,
+            0.399,
+            0.396,
+            0.389,
+            0.379
+          ],
+          "sources": [
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf",
+            "tmpuhykk5o6.pdf"
+          ],
+          "top_score": 0.403,
+          "avg_score": 0.393
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 1.47,
+          "results_count": 0,
+          "similarity_scores": [],
+          "sources": [],
+          "top_score": 0,
+          "avg_score": 0
+        }
+      ]
+    }
+  ]
+}

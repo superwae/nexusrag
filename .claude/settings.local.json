@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /b /s \"d:\\\\NexusRAG\\\\NexusRAG\\\\nexus\\\\Enhanced-Frontend\\\\YoumnaCore\\\\app\\\\*.tsx\")",
+      "Bash(dir /b /s \"d:\\\\NexusRAG\\\\NexusRAG\\\\nexus\\\\Enhanced-Frontend\\\\YoumnaCore\\\\components\\\\*.tsx\")",
+      "Bash(xargs sed:*)",
+      "Bash(python3:*)",
+      "Bash(python:*)",
+      "Bash(npm run build:*)",
+      "Bash(findstr:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}

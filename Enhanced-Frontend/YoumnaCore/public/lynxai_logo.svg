@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="50" viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+  <!-- LynxAI Logo - Stylized Lynx Eye with Text -->
+  <defs>
+    <linearGradient id="amberGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d97706;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="eyeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fcd34d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Lynx Eye Icon -->
+  <g transform="translate(5, 5)">
+    <!-- Outer eye shape -->
+    <ellipse cx="20" cy="20" rx="18" ry="14" fill="url(#amberGradient)" />
+    <!-- Inner eye (white) -->
+    <ellipse cx="20" cy="20" rx="12" ry="9" fill="#ffffff" />
+    <!-- Pupil -->
+    <ellipse cx="20" cy="20" rx="6" ry="7" fill="url(#eyeGradient)" />
+    <!-- Eye highlight -->
+    <circle cx="17" cy="17" r="2" fill="#ffffff" opacity="0.8" />
+    <!-- Lynx ear tufts -->
+    <path d="M 5 8 Q 8 2 12 6" stroke="url(#amberGradient)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 35 8 Q 32 2 28 6" stroke="url(#amberGradient)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Text: LynxAI -->
+  <text x="55" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#292524">
+    <tspan fill="url(#amberGradient)">Lynx</tspan><tspan fill="#292524">AI</tspan>
+  </text>
+</svg>

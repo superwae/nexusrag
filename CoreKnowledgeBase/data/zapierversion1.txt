@@ -1,0 +1,32 @@
+Email Type|XP Action|Example|
+Meeting Requests|Schedule, send invite, confirm availability|"Can we meet Thursday?" → Book and confirm|
+Conference Registration|Register client, book travel, add to calendar|"Early bird ends Friday" → Register immediately|
+Booking Flights/Hotels|Confirm itinerary, book, handle check-ins|"Book LA conference flights" → Complete booking|
+Invoice Payments|Process or coordinate with finance|"Invoice due next week" → Pay or schedule|
+Information Requests|Gather and send details immediately|"Need sales report" → Get from team and send|
+Email Type|XP Action|Example|
+Decisions Required|Summarize key points, flag urgency|"Approve budget proposal?" → Highlight deadline|
+Personal/Confidential|Flag for attention, schedule time|"Friend's investment opportunity" → Forward with note|
+Strategic Decisions|Provide context, draft options, set deadline|"Expand hiring strategy?" → Offer insights|
+Legal/Contractual|Request review, highlight key areas|"Review updated NDA" → Flag important sections|
+Tool|Best For|Key Features|
+Asana|Task tracking & planning|Deadlines, assignments, calendar/Kanban views|
+Notion|Documentation & databases|Workspaces, templates, meeting notes|
+Trello|Visual workflow management|Boards, lists, drag-and-drop cards|
+Be specific, concise, and measurable.
+Focus on results or deliverables, not just effort.
+Avoid vague statements like “Worked on tasks.”
+Clearly indicate the next step or dependency.
+Keep it concise – avoid long explanations.
+Be proactive and action-oriented – show initiative.
+Whenever possible, propose a solution, time, or next step, rather than just asking for confirmation.
+Clearly assign responsibility and indicate urgency if relevant.
+I’ll send a placeholder for our meeting tomorrow at 9:30 AM. Please feel free to propose a time that works best for you.
+Proposal draft (15-page document) is ready for review. Please provide comments by EOD today so we can finalize.
+Please confirm a time for our next meeting.
+Proposal is ready. Need your approval.
+Organizing or prioritizing the client’s inbox
+Reviewing and updating trackers, reports, or task lists
+Preparing drafts of emails, documents, or presentations
+Reviewing upcoming calendar items and creating placeholders
+“Hi [Client Name], just checking in to see if you had a chance to review my last note. In the meantime, I’ve been [list proactive task]. Let me know if you’d like me to adjust priorities.”

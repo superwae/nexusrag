@@ -1,0 +1,493 @@
+{
+  "timestamp": "2025-10-08T02:36:57.758807",
+  "batch_type": "multiple_questions",
+  "total_questions": 9,
+  "databases_tested": [
+    "pinecone",
+    "qdrant"
+  ],
+  "total_batch_time": 38629.2,
+  "summary": {
+    "pinecone": {
+      "questions_tested": 9,
+      "avg_query_time": 1057.5,
+      "min_query_time": 1003.9,
+      "max_query_time": 1244.85,
+      "avg_top_score": 0.247,
+      "avg_avg_score": 0.214,
+      "avg_results_count": 5.0,
+      "total_results": 45
+    },
+    "qdrant": {
+      "questions_tested": 9,
+      "avg_query_time": 167.22,
+      "min_query_time": 159.97,
+      "max_query_time": 176.08,
+      "avg_top_score": 0.271,
+      "avg_avg_score": 0.223,
+      "avg_results_count": 5.0,
+      "total_results": 45
+    }
+  },
+  "question_results": [
+    {
+      "question": "What is the vacation policy?",
+      "embedding_time": 834.23,
+      "total_benchmark_time": 3712.42,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1244.85,
+          "results_count": 5,
+          "similarity_scores": [
+            0.305,
+            0.28,
+            0.244,
+            0.215,
+            0.202
+          ],
+          "sources": [
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf"
+          ],
+          "top_score": 0.305,
+          "avg_score": 0.249
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 164.83,
+          "results_count": 5,
+          "similarity_scores": [
+            0.307,
+            0.283,
+            0.242,
+            0.216,
+            0.203
+          ],
+          "sources": [
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf"
+          ],
+          "top_score": 0.307,
+          "avg_score": 0.25
+        }
+      ]
+    },
+    {
+      "question": "How many vacation days do employees get?",
+      "embedding_time": 268.82,
+      "total_benchmark_time": 2860.03,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1026.41,
+          "results_count": 5,
+          "similarity_scores": [
+            0.312,
+            0.281,
+            0.235,
+            0.218,
+            0.181
+          ],
+          "sources": [
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf"
+          ],
+          "top_score": 0.312,
+          "avg_score": 0.245
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 159.97,
+          "results_count": 5,
+          "similarity_scores": [
+            0.313,
+            0.282,
+            0.236,
+            0.218,
+            0.182
+          ],
+          "sources": [
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf"
+          ],
+          "top_score": 0.313,
+          "avg_score": 0.246
+        }
+      ]
+    },
+    {
+      "question": "What are the core working hours?",
+      "embedding_time": 339.34,
+      "total_benchmark_time": 2900.18,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1013.02,
+          "results_count": 5,
+          "similarity_scores": [
+            0.299,
+            0.274,
+            0.202,
+            0.194,
+            0.188
+          ],
+          "sources": [
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf"
+          ],
+          "top_score": 0.299,
+          "avg_score": 0.231
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 163.17,
+          "results_count": 5,
+          "similarity_scores": [
+            0.297,
+            0.276,
+            0.202,
+            0.195,
+            0.187
+          ],
+          "sources": [
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf"
+          ],
+          "top_score": 0.297,
+          "avg_score": 0.231
+        }
+      ]
+    },
+    {
+      "question": "What kind of pets are allowed in the office?",
+      "embedding_time": 473.99,
+      "total_benchmark_time": 2942.36,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1070.3,
+          "results_count": 5,
+          "similarity_scores": [
+            0.155,
+            0.151,
+            0.145,
+            0.137,
+            0.13
+          ],
+          "sources": [
+            "Final__Report.pdf",
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf"
+          ],
+          "top_score": 0.155,
+          "avg_score": 0.144
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 172.48,
+          "results_count": 5,
+          "similarity_scores": [
+            0.155,
+            0.151,
+            0.145,
+            0.138,
+            0.134
+          ],
+          "sources": [
+            "Final__Report.pdf",
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "vector_DB_breakdown.docx"
+          ],
+          "top_score": 0.155,
+          "avg_score": 0.144
+        }
+      ]
+    },
+    {
+      "question": "What is the parental leave policy?",
+      "embedding_time": 334.01,
+      "total_benchmark_time": 2879.98,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1014.36,
+          "results_count": 5,
+          "similarity_scores": [
+            0.255,
+            0.244,
+            0.207,
+            0.18,
+            0.176
+          ],
+          "sources": [
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf"
+          ],
+          "top_score": 0.255,
+          "avg_score": 0.212
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 171.94,
+          "results_count": 5,
+          "similarity_scores": [
+            0.255,
+            0.248,
+            0.207,
+            0.181,
+            0.177
+          ],
+          "sources": [
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "8 (1).pdf"
+          ],
+          "top_score": 0.255,
+          "avg_score": 0.214
+        }
+      ]
+    },
+    {
+      "question": "Is there a professional development budget?",
+      "embedding_time": 361.79,
+      "total_benchmark_time": 2901.77,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1041.55,
+          "results_count": 5,
+          "similarity_scores": [
+            0.202,
+            0.196,
+            0.192,
+            0.192,
+            0.191
+          ],
+          "sources": [
+            "tmplibq7ohq.pdf",
+            "tmp7aqfz2pq.pdf",
+            "tmp5u2c6eeu.pdf",
+            "tmp7aqfz2pq.pdf",
+            "tmplibq7ohq.pdf"
+          ],
+          "top_score": 0.202,
+          "avg_score": 0.195
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 162.16,
+          "results_count": 5,
+          "similarity_scores": [
+            0.198,
+            0.196,
+            0.193,
+            0.191,
+            0.191
+          ],
+          "sources": [
+            "8 (1).pdf",
+            "Yazeed_Cv.pdf",
+            "Yazeed_Cv.pdf",
+            "Mahmoud4.pdf",
+            "8 (1).pdf"
+          ],
+          "top_score": 0.198,
+          "avg_score": 0.194
+        }
+      ]
+    },
+    {
+      "question": "What are the company benefits?",
+      "embedding_time": 344.37,
+      "total_benchmark_time": 2960.2,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1054.85,
+          "results_count": 5,
+          "similarity_scores": [
+            0.231,
+            0.211,
+            0.194,
+            0.187,
+            0.186
+          ],
+          "sources": [
+            "tmplibq7ohq.pdf",
+            "tmp7aqfz2pq.pdf",
+            "Final__Report.pdf",
+            "Final__Report.pdf",
+            "tmplibq7ohq.pdf"
+          ],
+          "top_score": 0.231,
+          "avg_score": 0.202
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 165.4,
+          "results_count": 5,
+          "similarity_scores": [
+            0.232,
+            0.221,
+            0.211,
+            0.194,
+            0.187
+          ],
+          "sources": [
+            "8 (1).pdf",
+            "vector_DB_breakdown.docx",
+            "Yazeed_Cv.pdf",
+            "Final__Report.pdf",
+            "Final__Report.pdf"
+          ],
+          "top_score": 0.232,
+          "avg_score": 0.209
+        }
+      ]
+    },
+    {
+      "question": "How does the remote work policy work?",
+      "embedding_time": 365.83,
+      "total_benchmark_time": 2911.89,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1048.28,
+          "results_count": 5,
+          "similarity_scores": [
+            0.173,
+            0.17,
+            0.17,
+            0.169,
+            0.159
+          ],
+          "sources": [
+            "tmplibq7ohq.pdf",
+            "tmplibq7ohq.pdf",
+            "Final__Report.pdf",
+            "tmplibq7ohq.pdf",
+            "Final__Report.pdf"
+          ],
+          "top_score": 0.173,
+          "avg_score": 0.168
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 176.08,
+          "results_count": 5,
+          "similarity_scores": [
+            0.178,
+            0.17,
+            0.17,
+            0.169,
+            0.159
+          ],
+          "sources": [
+            "8 (1).pdf",
+            "8 (1).pdf",
+            "Final__Report.pdf",
+            "8 (1).pdf",
+            "Final__Report.pdf"
+          ],
+          "top_score": 0.178,
+          "avg_score": 0.169
+        }
+      ]
+    },
+    {
+      "question": "what database did we consider for vector database and why",
+      "embedding_time": 411.26,
+      "total_benchmark_time": 2823.42,
+      "results": [
+        {
+          "database": "pinecone",
+          "status": "success",
+          "query_time": 1003.9,
+          "results_count": 5,
+          "similarity_scores": [
+            0.294,
+            0.29,
+            0.274,
+            0.274,
+            0.27
+          ],
+          "sources": [
+            "Final__Report.pdf",
+            "Final__Report.pdf",
+            "Final__Report.pdf",
+            "Final__Report.pdf",
+            "Final__Report.pdf"
+          ],
+          "top_score": 0.294,
+          "avg_score": 0.28
+        },
+        {
+          "database": "qdrant",
+          "status": "success",
+          "query_time": 168.92,
+          "results_count": 5,
+          "similarity_scores": [
+            0.501,
+            0.374,
+            0.294,
+            0.29,
+            0.274
+          ],
+          "sources": [
+            "vector_DB_breakdown.docx",
+            "vector_DB_breakdown.docx",
+            "Final__Report.pdf",
+            "Final__Report.pdf",
+            "Final__Report.pdf"
+          ],
+          "top_score": 0.501,
+          "avg_score": 0.347
+        }
+      ]
+    }
+  ]
+}

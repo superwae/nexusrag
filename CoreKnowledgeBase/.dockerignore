@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Git
+.git/
+.gitignore
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+tests/
+
+# Documentation
+*.md
+docs/
+notebooks/
+
+# Deployment
+deployment/
+terraform/
+.terraform/
+*.tfstate
+*.tfstate.backup
+
+# Database
+chroma_data/
+*.db
+
+# Logs
+*.log
+
+# Environment
+.env.example
+.env.local

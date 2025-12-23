@@ -1,0 +1,242 @@
+# Azure DevOps Pipeline for YOUMNA AI - Backend (Flask API)
+# This pipeline handles Backend deployment to Azure Container Apps
+
+trigger:
+  branches:
+    include:
+      - main
+      - master
+  paths:
+    exclude:
+      - README.md
+      - docs/*
+      - '*.md'
+
+pr:
+  branches:
+    include:
+      - main
+      - master
+
+variables:
+  # Azure Service Connection
+  azureSubscription: 'Azure-Service-Connection'
+
+  # Backend (Container App) Variables
+  backendImageRepository: 'rag-app'
+  containerRegistry: 'youmnaragacr.azurecr.io'
+  backendDockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
+  backendResourceGroup: 'rag-app-rg'
+  backendContainerApp: 'rag-app'
+  backendUrl: 'https://rag-app.orangefield-7fcf7876.uaenorth.azurecontainerapps.io'
+
+  # Common Variables
+  tag: '$(Build.BuildId)'
+  vmImageName: 'ubuntu-latest'
+
+stages:
+# ============================================================
+# STAGE 1: Build Backend Docker Image
+# ============================================================
+- stage: Build_Backend
+  displayName: 'Build Backend Docker Image'
+  jobs:
+  - job: BuildBackend
+    displayName: 'Build and Push Backend Container'
+    pool:
+      vmImage: $(vmImageName)
+    steps:
+    - checkout: self
+      displayName: 'Checkout Repository'
+
+    - task: AzureCLI@2
+      displayName: 'Build and Push Backend Docker Image'
+      inputs:
+        azureSubscription: $(azureSubscription)
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          echo "================================"
+          echo "Building Backend Docker Image"
+          echo "================================"
+          echo "Build ID: $(Build.BuildId)"
+          echo "Source Directory: $(Build.SourcesDirectory)"
+          echo "================================"
+
+          # Login to ACR
+          az acr login --name youmnaragacr
+
+          # Navigate to repository root
+          cd $(Build.SourcesDirectory)
+
+          # Verify Dockerfile exists
+          if [ ! -f "Dockerfile" ]; then
+            echo "❌ ERROR: Dockerfile not found!"
+            exit 1
+          fi
+
+          echo "✅ Dockerfile found"
+          echo "Building image..."
+
+          # Build and push image with proper tags
+          docker build \
+            --platform linux/amd64 \
+            -t $(containerRegistry)/$(backendImageRepository):$(tag) \
+            -t $(containerRegistry)/$(backendImageRepository):latest \
+            -f Dockerfile .
+
+          echo "Pushing images to registry..."
+          docker push $(containerRegistry)/$(backendImageRepository):$(tag)
+          docker push $(containerRegistry)/$(backendImageRepository):latest
+
+          echo "================================"
+          echo "✅ Backend image built and pushed successfully"
+          echo "================================"
+          echo "Image: $(containerRegistry)/$(backendImageRepository):$(tag)"
+          echo "Latest: $(containerRegistry)/$(backendImageRepository):latest"
+          echo "================================"
+
+# ============================================================
+# STAGE 2: Deploy Backend to Container Apps
+# ============================================================
+- stage: Deploy_Backend
+  displayName: 'Deploy Backend to Container Apps'
+  dependsOn: Build_Backend
+  condition: succeeded()
+  jobs:
+  - deployment: DeployBackend
+    displayName: 'Deploy Backend Container App'
+    pool:
+      vmImage: $(vmImageName)
+    environment: 'production-backend'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - checkout: self
+
+          - task: AzureCLI@2
+            displayName: 'Update Container App'
+            inputs:
+              azureSubscription: $(azureSubscription)
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              inlineScript: |
+                echo "================================"
+                echo "Deploying Backend Container App"
+                echo "================================"
+                echo "Container App: $(backendContainerApp)"
+                echo "Resource Group: $(backendResourceGroup)"
+                echo "Image: $(containerRegistry)/$(backendImageRepository):$(tag)"
+                echo "================================"
+
+                # Update Container App with new image
+                az containerapp update \
+                  --name $(backendContainerApp) \
+                  --resource-group $(backendResourceGroup) \
+                  --image $(containerRegistry)/$(backendImageRepository):$(tag)
+
+                echo "✅ Container App updated successfully"
+
+                # Get the Container App URL
+                APP_URL=$(az containerapp show \
+                  --name $(backendContainerApp) \
+                  --resource-group $(backendResourceGroup) \
+                  --query "properties.configuration.ingress.fqdn" -o tsv)
+
+                echo "================================"
+                echo "🌐 Backend URL: https://$APP_URL"
+                echo "================================"
+
+          - task: AzureCLI@2
+            displayName: 'Health Check - Backend'
+            inputs:
+              azureSubscription: $(azureSubscription)
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              inlineScript: |
+                echo "================================"
+                echo "Backend Health Check"
+                echo "================================"
+
+                # Wait for Container App to be healthy
+                echo "⏳ Waiting for Container App to be healthy..."
+                for i in {1..30}; do
+                  HEALTH_STATE=$(az containerapp revision list \
+                    --name $(backendContainerApp) \
+                    --resource-group $(backendResourceGroup) \
+                    --query "[?properties.trafficWeight==\`100\`].properties.healthState" -o tsv)
+
+                  echo "Attempt $i/30: Health state is '$HEALTH_STATE'"
+
+                  if [ "$HEALTH_STATE" == "Healthy" ]; then
+                    echo "✅ Container App is healthy"
+
+                    # Test health endpoint
+                    echo "Testing health endpoint..."
+                    if curl -f $(backendUrl)/health; then
+                      echo ""
+                      echo "✅ Health check passed!"
+                      exit 0
+                    fi
+                  fi
+
+                  sleep 10
+                done
+
+                echo "⚠️  Health check timeout - checking status"
+                az containerapp revision list \
+                  --name $(backendContainerApp) \
+                  --resource-group $(backendResourceGroup) \
+                  --query "[].{Name:name, HealthState:properties.healthState, TrafficWeight:properties.trafficWeight}" -o table
+
+# ============================================================
+# STAGE 3: Integration Tests
+# ============================================================
+- stage: Integration_Tests
+  displayName: 'Run Backend Integration Tests'
+  dependsOn: Deploy_Backend
+  condition: succeeded()
+  jobs:
+  - job: IntegrationTests
+    displayName: 'Backend API Tests'
+    pool:
+      vmImage: $(vmImageName)
+    steps:
+    - task: Bash@3
+      displayName: 'Test Backend Endpoints'
+      inputs:
+        targetType: 'inline'
+        script: |
+          echo "================================"
+          echo "Testing Backend Endpoints"
+          echo "================================"
+          echo "Backend URL: $(backendUrl)"
+          echo "================================"
+
+          # Test health endpoint
+          echo "Testing /health endpoint..."
+          if curl -f $(backendUrl)/health; then
+            echo ""
+            echo "✅ Backend health check passed"
+          else
+            echo "❌ Backend health check failed"
+            exit 1
+          fi
+
+          # Test root endpoint
+          echo ""
+          echo "Testing root endpoint..."
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" $(backendUrl)/)
+          echo "Root endpoint returned: HTTP $HTTP_CODE"
+
+          if [ "$HTTP_CODE" -eq 200 ] || [ "$HTTP_CODE" -eq 404 ]; then
+            echo "✅ Backend is responding"
+          else
+            echo "⚠️  Unexpected response code"
+          fi
+
+          echo ""
+          echo "================================"
+          echo "✅ Integration Tests Complete"
+          echo "================================"

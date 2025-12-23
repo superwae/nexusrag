@@ -1,0 +1,56 @@
+{
+  "timestamp": "2025-10-06T23:22:07.210629",
+  "question": "What is the vacation policy?",
+  "embedding_time": 1036.11,
+  "total_benchmark_time": 10598.98,
+  "databases_tested": [
+    "pinecone",
+    "qdrant"
+  ],
+  "results": [
+    {
+      "database": "pinecone",
+      "status": "success",
+      "query_time": 1485.48,
+      "results_count": 5,
+      "similarity_scores": [
+        0.7,
+        0.502,
+        0.473,
+        0.366,
+        0.364
+      ],
+      "sources": [
+        "policy.txt",
+        "policy.txt",
+        "policy.txt",
+        "policy.txt",
+        "policy.txt"
+      ],
+      "top_score": 0.7,
+      "avg_score": 0.481
+    },
+    {
+      "database": "qdrant",
+      "status": "success",
+      "query_time": 172.28,
+      "results_count": 5,
+      "similarity_scores": [
+        0.7,
+        0.699,
+        0.502,
+        0.502,
+        0.473
+      ],
+      "sources": [
+        "policy.txt",
+        "policy.txt",
+        "policy.txt",
+        "policy.txt",
+        "policy.txt"
+      ],
+      "top_score": 0.7,
+      "avg_score": 0.575
+    }
+  ]
+}

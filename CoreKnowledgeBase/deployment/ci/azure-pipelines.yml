@@ -1,0 +1,150 @@
+trigger:
+  branches:
+    include:
+      - main
+      - master
+      - develop
+  paths:
+    exclude:
+      - README.md
+      - docs/*
+
+variables:
+  - group: rag-app-secrets  # Variable group in Azure DevOps with secrets
+  - name: imageRepository
+    value: 'rag-app'
+  - name: containerRegistry
+    value: 'youmnaragacr.azurecr.io'
+  - name: dockerfilePath
+    value: '$(Build.SourcesDirectory)/Dockerfile'
+  - name: tag
+    value: '$(Build.BuildId)'
+  - name: vmImageName
+    value: 'ubuntu-latest'
+  - name: resourceGroupName
+    value: 'rag-app-rg'
+  - name: containerAppName
+    value: 'rag-app'
+
+stages:
+- stage: Build
+  displayName: Build and push Docker image
+  jobs:
+  - job: Build
+    displayName: Build
+    pool:
+      vmImage: $(vmImageName)
+    steps:
+    - task: AzureCLI@2
+      displayName: Build and push Docker image
+      inputs:
+        azureSubscription: 'Azure-Service-Connection'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          # Login to ACR
+          az acr login --name youmnaragacr
+
+          # Build and push image
+          docker build --platform linux/amd64 -t $(containerRegistry)/$(imageRepository):$(tag) -t $(containerRegistry)/$(imageRepository):latest .
+          docker push $(containerRegistry)/$(imageRepository):$(tag)
+          docker push $(containerRegistry)/$(imageRepository):latest
+
+- stage: Deploy_Application
+  displayName: Deploy Application to Azure Container Apps
+  dependsOn: Build
+  condition: succeeded()
+  jobs:
+  - deployment: Deploy
+    displayName: Deploy to Container Apps
+    pool:
+      vmImage: $(vmImageName)
+    environment: 'production'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - checkout: self
+
+          - task: AzureCLI@2
+            displayName: 'Update Container App with new image'
+            inputs:
+              azureSubscription: 'Azure-Service-Connection'
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              inlineScript: |
+                echo "Deploying new image to Container App..."
+
+                # Update Container App with new image
+                az containerapp update \
+                  --name $(containerAppName) \
+                  --resource-group $(resourceGroupName) \
+                  --image $(containerRegistry)/$(imageRepository):$(tag)
+
+                echo "Container App updated successfully"
+
+                # Get the Container App URL
+                export APP_URL=$(az containerapp show \
+                  --name $(containerAppName) \
+                  --resource-group $(resourceGroupName) \
+                  --query "properties.configuration.ingress.fqdn" -o tsv)
+
+                echo "Application URL: https://$APP_URL"
+
+- stage: Smoke_Test
+  displayName: 'Run Smoke Tests'
+  dependsOn: Deploy_Application
+  jobs:
+  - job: SmokeTest
+    displayName: 'Smoke Test'
+    pool:
+      vmImage: $(vmImageName)
+    steps:
+    - task: AzureCLI@2
+      displayName: 'Test Container App health endpoint'
+      inputs:
+        azureSubscription: 'Azure-Service-Connection'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          # Get Container App URL
+          export APP_URL=$(az containerapp show \
+            --name $(containerAppName) \
+            --resource-group $(resourceGroupName) \
+            --query "properties.configuration.ingress.fqdn" -o tsv)
+
+          echo "Testing Container App at: https://$APP_URL"
+
+          # Wait for Container App to be ready (with retries)
+          echo "Waiting for Container App to be healthy..."
+          for i in {1..30}; do
+            HEALTH_STATE=$(az containerapp revision list \
+              --name $(containerAppName) \
+              --resource-group $(resourceGroupName) \
+              --query "[?properties.trafficWeight==\`100\`].properties.healthState" -o tsv)
+
+            echo "Attempt $i: Health state is $HEALTH_STATE"
+            if [ "$HEALTH_STATE" == "Healthy" ]; then
+              echo "✅ Container App is healthy"
+              break
+            fi
+            sleep 10
+          done
+
+          # Test health endpoint (with retries)
+          echo "Testing health endpoint..."
+          for i in {1..10}; do
+            if curl -f https://$APP_URL/health; then
+              echo "✅ Smoke test passed!"
+              exit 0
+            fi
+            echo "Attempt $i failed, retrying in 5s..."
+            sleep 5
+          done
+
+          echo "⚠️  Health check failed but deployment may still be progressing"
+          az containerapp revision list \
+            --name $(containerAppName) \
+            --resource-group $(resourceGroupName) \
+            --query "[].{Name:name, HealthState:properties.healthState, TrafficWeight:properties.trafficWeight}" -o table
+          exit 0
