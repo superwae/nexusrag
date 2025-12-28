@@ -84,63 +84,9 @@ class OptimizedReasoningAgentService:
         print("🚀 STREAMING MODE - Real-time response generation")
         print("=" * 80)
 
-        # STEP 1: Enhanced Template Classification with Intent Detection
-        print("\n[Step 1/3] Template Detection & Intent Classification")
-        classification = self.simple_classifier.classify_query(query, user_context)
-        print(f"  Is Template: {classification['is_template']}")
-        if classification.get('template_name'):
-            print(f"  Template Name: {classification['template_name']}")
-        if classification.get('template_intent'):
-            print(f"  Template Intent: {classification['template_intent']}")
-        if classification.get('user_provided_data'):
-            print(f"  User Data Extracted: {list(classification['user_provided_data'].keys())}")
-        print(f"  Confidence: {classification['confidence']:.2f}")
-
-        # NEW: Intelligent template processing based on intent (with streaming support)
-        if classification['is_template'] and classification.get('template_name') and classification['confidence'] >= 0.7:
-            print(f"\n  🎯 TEMPLATE REQUEST DETECTED!")
-            print(f"  → Template: {classification['template_name']}")
-            print(f"  → Intent: {classification.get('template_intent', 'unknown')}")
-
-            # Get template URL
-            template_url = self._get_template_url_by_name(classification['template_name'])
-
-            if template_url:
-                # Use Template Processing Service for intelligent handling
-                from .template_processing_service import get_template_processing_service
-
-                template_processor = get_template_processing_service(self.blob_storage_service)
-
-                print(f"  → Processing template with intent: {classification['template_intent']}")
-
-                result = template_processor.process_template_request(
-                    template_name=classification['template_name'],
-                    template_url=template_url,
-                    template_intent=classification.get('template_intent', 'file_download'),
-                    user_query=query,
-                    user_data=classification.get('user_provided_data')
-                )
-
-                if result.get('success'):
-                    print(f"  ✓ Template processed successfully ({result['processing_type']})")
-                    print("\n" + "=" * 80)
-                    print(f"✓ Template Request Complete - Streaming {result['processing_type']}")
-                    print("=" * 80)
-
-                    # Stream the processed result
-                    for char in result['answer']:
-                        yield char
-                    return  # Exit early, template served
-                else:
-                    print(f"  ⚠️  Template processing failed: {result.get('error')}")
-            else:
-                print(f"  ⚠️  Template URL not found in cache")
-
-            # If template processing failed, fall back to RAG
-            print(f"  → Template processing failed, falling back to RAG answer")
-
-        # STEP 2: RAG Retrieval (fast, no streaming needed)
-        print("\n[Step 2/3] RAG Retrieval")
+        # STEP 1: RAG Retrieval (fast, no streaming needed)
+        # Note: Template classification removed - now handled directly by RAG + LLM
+        print("\n[Step 1/2] RAG Retrieval")
         rag_context, rag_sources, avg_similarity, rag_chunks = self._retrieve_rag_context(query)
 
         if rag_context:
@@ -217,8 +163,8 @@ class OptimizedReasoningAgentService:
             print("=" * 80)
             return
 
-        # STEP 3: Real-time streaming generation
-        print("\n[Step 3/3] Streaming LLM Response")
+        # STEP 2: Real-time streaming generation
+        print("\n[Step 2/2] Streaming LLM Response")
 
         # Check fast track conditions
         if avg_similarity >= 0.49 and len(rag_sources) >= 3:
@@ -492,84 +438,20 @@ class OptimizedReasoningAgentService:
         """
         print("\n" + "=" * 80)
         print("🚀 OPTIMIZED REASONING AGENT")
-        print("   Simplified: Template Check → RAG → GPT-5 Mini Decides")
+        print("   Simplified: RAG → GPT-5 Mini Decides")
         print("=" * 80)
 
-        # STEP 1: Enhanced Template Classification with Intent Detection
-        print("\n[Step 1/4] Template Detection & Intent Classification")
-        classification = self.simple_classifier.classify_query(query, user_context)
+        # Dummy classification for backward compatibility (template detection removed)
+        classification = {
+            'is_template': False,
+            'template_name': None,
+            'template_type': 'regular',
+            'confidence': 1.0
+        }
 
-        print(f"  Is Template: {classification['is_template']}")
-        print(f"  Template Type: {classification.get('template_type', 'N/A')}")
-        if classification.get('template_name'):
-            print(f"  Template Name: {classification['template_name']}")
-        if classification.get('template_intent'):
-            print(f"  Template Intent: {classification['template_intent']}")
-        if classification.get('user_provided_data'):
-            print(f"  User Data Extracted: {list(classification['user_provided_data'].keys())}")
-        print(f"  Confidence: {classification['confidence']:.2f}")
-
-        # NEW: Intelligent template processing based on intent
-        if classification['is_template'] and classification.get('template_name') and classification['confidence'] >= 0.7:
-            print(f"\n  🎯 TEMPLATE REQUEST DETECTED!")
-            print(f"  → Template: {classification['template_name']}")
-            print(f"  → Intent: {classification.get('template_intent', 'unknown')}")
-
-            # Get template URL
-            template_url = self._get_template_url_by_name(classification['template_name'])
-
-            if template_url:
-                # Use Template Processing Service for intelligent handling
-                from .template_processing_service import get_template_processing_service
-
-                template_processor = get_template_processing_service(self.blob_storage_service)
-
-                print(f"  → Processing template with intent: {classification['template_intent']}")
-
-                result = template_processor.process_template_request(
-                    template_name=classification['template_name'],
-                    template_url=template_url,
-                    template_intent=classification.get('template_intent', 'file_download'),
-                    user_query=query,
-                    user_data=classification.get('user_provided_data')
-                )
-
-                if result.get('success'):
-                    print(f"  ✓ Template processed successfully ({result['processing_type']})")
-                    print("\n" + "=" * 80)
-                    print(f"✓ Template Request Complete - {result['processing_type']}")
-                    print("=" * 80)
-
-                    # Return processed result
-                    return {
-                        'answer': result['answer'],
-                        'sources': [{
-                            'source_type': 'template',
-                            'file': result['template_name'],
-                            'url': result['template_url'],
-                            'type': result['processing_type']
-                        }],
-                        'chunks_used': [],  # Templates don't use RAG chunks
-                        'query_type': result['processing_type'],
-                        'search_strategy': 'intelligent_template_processing',
-                        'reasoning': f"Template {result['processing_type']}: {classification['template_name']}",
-                        'template_name': result['template_name'],
-                        'template_url': result['template_url'],
-                        'template_intent': classification['template_intent'],
-                        'is_template_file': result['is_raw_file'],
-                        'is_html': result.get('is_html', False),
-                        'user_data_used': result.get('user_data_used')
-                    }
-                else:
-                    print(f"  ⚠️  Template processing failed: {result.get('error')}")
-            else:
-                print(f"  ⚠️  Template URL not found in cache")
-
-            # If template processing failed, fall back to RAG
-            print(f"  → Template processing failed, falling back to RAG answer")
-
-        # STEP 2: ALWAYS Try RAG First (no skipping!)
-        print("\n[Step 2/4] RAG Retrieval (Always Attempted)")
+        # STEP 1: ALWAYS Try RAG First (no skipping!)
+        # Note: Template classification removed - now handled directly by RAG + LLM
+        print("\n[Step 1/3] RAG Retrieval (Always Attempted)")
         print("  → Retrieving RAG context...")
         rag_context, rag_sources, avg_similarity, rag_chunks = self._retrieve_rag_context(query)
 
@@ -579,8 +461,8 @@ class OptimizedReasoningAgentService:
         else:
             print("  ⚠️  No RAG context found")
 
-        # STEP 3: GPT-5 Mini Unified Call (NEW! - ONE CALL for everything)
-        print("\n[Step 3/4] GPT-5 Mini: Generate + Reason + Decide")
+        # STEP 2: GPT-5 Mini Unified Call (ONE CALL for everything)
+        print("\n[Step 2/3] GPT-5 Mini: Generate + Reason + Decide")
 
         # Fast track for good RAG matches using GPT-4o (gpt-4.1) with deep thinking
         if rag_context and avg_similarity >= 0.35 and len(rag_sources) >= 3:
@@ -622,8 +504,8 @@ class OptimizedReasoningAgentService:
         print(f"  ✓ Quality: {result.get('answer_quality', 'unknown')}")
         print(f"  ✓ Reasoning: {result.get('reasoning', 'N/A')[:80]}...")
 
-        # STEP 4: Execute Decision
-        print("\n[Step 4/4] Execute Decision")
+        # STEP 3: Execute Decision
+        print("\n[Step 3/3] Execute Decision")
         final_result = self._execute_decision(query, result, rag_sources, classification, rag_chunks)
 
         print("\n" + "=" * 80)

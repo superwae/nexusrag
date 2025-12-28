@@ -56,26 +56,57 @@ class SimpleClassifierService:
 
     def __init__(self, llm_service, use_gpt4: bool = True):
         """
-        Initialize simple classifier
+        Initialize simple classifier with Gemini primary and GPT fallback
 
         Args:
-            llm_service: LLM service for classification (can be gpt-4o-mini)
-            use_gpt4: If True, use GPT-4 (gpt-4o) for better classification accuracy
+            llm_service: LLM service for classification (fallback)
+            use_gpt4: If True, use GPT-4 as fallback when Gemini fails
         """
         self.llm_service = llm_service
+        self.use_gpt4_fallback = use_gpt4
 
-        # Initialize GPT-4 service for classification if requested
-        if use_gpt4:
-            from .openai_provider import OpenAIProvider
+        # Try to initialize Gemini first (primary), GPT-4 as fallback
+        self.gemini_llm = None
+        self.gpt4_llm = None
+
+        # Initialize Gemini (primary)
+        try:
+            from .langchain_gemini_provider import LangChainGeminiProvider
             from .llm_service import LLMService
-            from config.config import OPENAI_API_KEY
+            from config.config import GEMINI_API_KEY, GEMINI_MODEL
 
-            gpt4_provider = OpenAIProvider(api_key=OPENAI_API_KEY, model="gpt-4o")
-            self.classifier_llm = LLMService(gpt4_provider)
-            print("✓ Simple Classifier: Using GPT-4 (gpt-4o) for template detection")
+            if GEMINI_API_KEY:
+                gemini_provider = LangChainGeminiProvider(api_key=GEMINI_API_KEY, model=GEMINI_MODEL or "gemini-2.0-flash")
+                self.gemini_llm = LLMService(gemini_provider)
+                print("✓ Simple Classifier: Using Gemini (primary) for query rewriting")
+            else:
+                print("⚠️  Simple Classifier: GEMINI_API_KEY not set, will use GPT-4 only")
+        except Exception as e:
+            print(f"⚠️  Simple Classifier: Gemini initialization failed: {e}")
+
+        # Initialize GPT-4 fallback
+        if use_gpt4:
+            try:
+                from .openai_provider import OpenAIProvider
+                from .llm_service import LLMService
+                from config.config import OPENAI_API_KEY
+
+                if OPENAI_API_KEY:
+                    gpt4_provider = OpenAIProvider(api_key=OPENAI_API_KEY, model="gpt-4o")
+                    self.gpt4_llm = LLMService(gpt4_provider)
+                    print("✓ Simple Classifier: GPT-4 (gpt-4o) ready as fallback")
+            except Exception as e:
+                print(f"⚠️  Simple Classifier: GPT-4 fallback initialization failed: {e}")
+
+        # Set primary classifier (Gemini preferred, GPT-4 fallback)
+        if self.gemini_llm:
+            self.classifier_llm = self.gemini_llm
+        elif self.gpt4_llm:
+            self.classifier_llm = self.gpt4_llm
+            print("ℹ️  Simple Classifier: Using GPT-4 as primary (Gemini not available)")
         else:
             self.classifier_llm = llm_service
-            print("ℹ️  Simple Classifier: Using default LLM for template detection")
+            print("⚠️  Simple Classifier: Using default LLM (no Gemini or GPT-4 available)")
 
     def _get_templates_from_cache(self) -> List[Dict[str, str]]:
         """
@@ -144,13 +175,42 @@ class SimpleClassifierService:
         classification_prompt = self._build_classification_prompt(query, user_context, templates, conversation_history)
 
         try:
-            # Use GPT-4 (gpt-4o) for better classification accuracy
-            response = self.classifier_llm.generate_response(
-                system_prompt="Classify the below request",
-                user_prompt=self._get_system_prompt(templates) + "\n" +classification_prompt,
-                temperature=0.2,  # Lower temp for more consistent classification
-                max_tokens=16384   # Increased for comprehensive analysis with data extraction
-            )
+            # Try Gemini first (primary), fallback to GPT-4 if it fails
+            response = None
+            used_fallback = False
+
+            # Try Gemini (primary)
+            if self.gemini_llm:
+                try:
+                    response = self.gemini_llm.generate_response(
+                        system_prompt="Classify the below request",
+                        user_prompt=self._get_system_prompt(templates) + "\n" + classification_prompt,
+                        temperature=0.2,
+                        max_tokens=16384
+                    )
+                except Exception as gemini_error:
+                    print(f"⚠️  Gemini classification failed: {gemini_error}, trying GPT-4 fallback...")
+                    used_fallback = True
+
+            # Fallback to GPT-4 if Gemini failed or not available
+            if response is None and self.gpt4_llm:
+                response = self.gpt4_llm.generate_response(
+                    system_prompt="Classify the below request",
+                    user_prompt=self._get_system_prompt(templates) + "\n" + classification_prompt,
+                    temperature=0.2,
+                    max_tokens=16384
+                )
+                if used_fallback:
+                    print("✓ GPT-4 fallback successful")
+
+            # Last resort: use default LLM
+            if response is None:
+                response = self.classifier_llm.generate_response(
+                    system_prompt="Classify the below request",
+                    user_prompt=self._get_system_prompt(templates) + "\n" + classification_prompt,
+                    temperature=0.2,
+                    max_tokens=16384
+                )
 
             classification = self._parse_classification_response(response)
             return classification
@@ -165,9 +225,9 @@ class SimpleClassifierService:
                 "user_provided_data": None,
                 "confidence": 0.5,
                 "reasoning": f"Classification failed: {e}",
-                "needs_context": False,  # NEW
-                "rewritten_query": query,  # NEW - return original on error
-                "context_confidence": 1.0  # NEW
+                "needs_context": False,
+                "rewritten_query": query,
+                "context_confidence": 1.0
             }
 
     def _get_system_prompt(self, templates: List[Dict[str, str]]) -> str:

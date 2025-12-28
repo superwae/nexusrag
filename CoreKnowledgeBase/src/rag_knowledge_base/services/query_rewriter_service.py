@@ -28,21 +28,54 @@ logger = logging.getLogger(__name__)
 
 class QueryRewriterService:
     """
-    DEPRECATED: Query rewriting now handled by SimpleClassifierService
+    Query rewriting service using Gemini (primary) with GPT fallback.
 
-    This class is kept for backward compatibility.
-    New code should use SimpleClassifierService.classify_query() directly.
+    This class handles query rewriting with automatic failover.
     """
 
     def __init__(self, llm_service: Optional[LLMService] = None):
         """
-        Initialize the query rewriter (backward compatibility)
+        Initialize the query rewriter with Gemini primary and GPT fallback
 
         Args:
-            llm_service: LLM service (kept for compatibility, not used)
+            llm_service: LLM service (fallback)
         """
-        self.llm_service = llm_service or create_openai_service(model="gpt-4o-mini")
-        logger.info("QueryRewriterService initialized (now delegates to SimpleClassifierService)")
+        self.gemini_llm = None
+        self.gpt4_llm = None
+
+        # Try to initialize Gemini first (primary)
+        try:
+            from src.rag_knowledge_base.services.langchain_gemini_provider import LangChainGeminiProvider
+            from config.config import GEMINI_API_KEY, GEMINI_MODEL
+
+            if GEMINI_API_KEY:
+                gemini_provider = LangChainGeminiProvider(api_key=GEMINI_API_KEY, model=GEMINI_MODEL or "gemini-2.0-flash")
+                self.gemini_llm = LLMService(gemini_provider)
+                logger.info("QueryRewriterService: Using Gemini (primary)")
+        except Exception as e:
+            logger.warning(f"QueryRewriterService: Gemini initialization failed: {e}")
+
+        # Initialize GPT-4 fallback
+        try:
+            from src.rag_knowledge_base.services.openai_provider import OpenAIProvider
+            from config.config import OPENAI_API_KEY
+
+            if OPENAI_API_KEY:
+                gpt4_provider = OpenAIProvider(api_key=OPENAI_API_KEY, model="gpt-4o-mini")
+                self.gpt4_llm = LLMService(gpt4_provider)
+                logger.info("QueryRewriterService: GPT-4 ready as fallback")
+        except Exception as e:
+            logger.warning(f"QueryRewriterService: GPT-4 fallback initialization failed: {e}")
+
+        # Set primary LLM (Gemini preferred, GPT-4 fallback)
+        if self.gemini_llm:
+            self.llm_service = self.gemini_llm
+        elif self.gpt4_llm:
+            self.llm_service = self.gpt4_llm
+        else:
+            self.llm_service = llm_service or create_openai_service(model="gpt-4o-mini")
+
+        logger.info("QueryRewriterService initialized (Gemini primary, GPT fallback)")
 
     def rewrite_query(
         self,
@@ -124,13 +157,38 @@ User's new question: {current_question}
 
 Rewrite this question to be standalone and self-contained:"""
 
-            # Call LLM to rewrite
-            rewritten = self.llm_service.generate_response(
-                system_prompt=system_prompt,
-                user_prompt=user_prompt,
-                temperature=0.2,  # Low temperature for consistency
-                max_tokens=150    # Query rewriting should be short
-            )
+            # Call LLM to rewrite (Gemini primary, GPT fallback)
+            rewritten = None
+
+            # Try Gemini first
+            if self.gemini_llm:
+                try:
+                    rewritten = self.gemini_llm.generate_response(
+                        system_prompt=system_prompt,
+                        user_prompt=user_prompt,
+                        temperature=0.2,
+                        max_tokens=150
+                    )
+                except Exception as gemini_error:
+                    logger.warning(f"Gemini rewrite failed: {gemini_error}, trying GPT fallback...")
+
+            # Fallback to GPT-4 if Gemini failed
+            if rewritten is None and self.gpt4_llm:
+                rewritten = self.gpt4_llm.generate_response(
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    temperature=0.2,
+                    max_tokens=150
+                )
+
+            # Last resort: use default LLM
+            if rewritten is None:
+                rewritten = self.llm_service.generate_response(
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    temperature=0.2,
+                    max_tokens=150
+                )
 
             # Clean up the response
             rewritten = rewritten.strip()
