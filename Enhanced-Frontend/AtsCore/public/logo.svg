@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="mintCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2dd4bf;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#22d3ee;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#38bdf8;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5eead4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#67e8f9;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Main circular badge -->
+  <circle cx="20" cy="20" r="18" fill="url(#mintCyanGrad)" />
+  <!-- Inner lighter circle -->
+  <circle cx="20" cy="20" r="12" fill="white" opacity="0.9" />
+  <!-- Stylized L letter -->
+  <path d="M 14 10 L 14 26 L 26 26 L 26 22 L 18 22 L 18 10 Z" fill="url(#mintCyanGrad)" />
+  <!-- Small accent dot -->
+  <circle cx="26" cy="14" r="3" fill="url(#accentGrad)" />
+</svg>

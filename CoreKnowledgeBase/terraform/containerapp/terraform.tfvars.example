@@ -5,7 +5,7 @@
 resource_group_name             = "rag-app-rg"
 container_app_environment_name  = "rag-app-env"
 container_app_name              = "rag-app"
-container_registry_name         = "youmnaragacr"
+container_registry_name         = "lynxaiacr"
 container_registry_rg           = "rag-app-rg"
 
 # Image Configuration
@@ -30,7 +30,7 @@ skip_startup_ingestion = "true"
 # Sensitive Variables (replace with actual values)
 openai_api_key              = "your-openai-api-key"
 notion_api_key              = "your-notion-api-key"
-qdrant_url                  = "http://youmna-qdrant.uaenorth.azurecontainer.io:6333"
+qdrant_url                  = "http://lynxai-qdrant.uaenorth.azurecontainer.io:6333"
 postgres_connection_string  = "postgresql://user:pass@host:5432/db?sslmode=require"
 
 # JWT Configuration (SENSITIVE)
@@ -49,7 +49,7 @@ sendgrid_api_key = "SG.your-sendgrid-api-key"
 # Email Settings (Not Sensitive)
 email_from_address = "waelsalameh255@gmail.com"
 email_from_name    = "CoreKnowledgeBase"
-frontend_url       = "https://youmnagpt-dufbaghdfng4g8au.z01.azurefd.net"
+frontend_url       = "https://lynxai.azurestaticapps.net"
 
 # Rate Limiting Configuration (Not Sensitive)
 rate_limit_enabled     = "true"

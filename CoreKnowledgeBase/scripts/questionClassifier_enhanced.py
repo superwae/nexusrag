@@ -32,7 +32,7 @@ from src.rag_knowledge_base.services.llm_service import create_openai_service
 load_dotenv()
 
 # PostgreSQL connection parameters
-DB_HOST = os.getenv("DB_HOST", "youmna-rag-auth-db.postgres.database.azure.com")
+DB_HOST = os.getenv("DB_HOST", "lynxai-rag-auth-db.postgres.database.azure.com")
 DB_PORT = os.getenv("DB_PORT", "5432")
 DB_NAME = os.getenv("DB_NAME", "rag_auth_db")
 DB_USER = os.getenv("DB_USER", "ragadmin")

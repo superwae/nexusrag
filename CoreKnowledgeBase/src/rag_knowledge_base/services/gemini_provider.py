@@ -12,21 +12,21 @@ logger = logging.getLogger(__name__)
 
 class GeminiProvider(LLMProvider):
     """Google Gemini implementation of the LLM provider interface"""
-    
-    def __init__(self, api_key: str, model: str = "gemini-1.5-flash"):
+
+    def __init__(self, api_key: str, model: str = "gemini-2.0-flash"):
         """
         Initialize Gemini provider
-        
+
         Args:
             api_key: Google AI API key
-            model: Model name (e.g., 'gemini-1.5-flash', 'gemini-1.5-pro')
+            model: Model name (e.g., 'gemini-2.0-flash', 'gemini-1.5-pro')
         """
         if not api_key:
             raise GeminiProviderError("Gemini API key is required")
-        
+
         # Validate model name (basic validation for common models)
         valid_models = [
-            "gemini-1.5-flash", "gemini-1.5-pro", "gemini-1.0-pro", 
+            "gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro", "gemini-1.0-pro",
             "gemini-pro", "gemini-pro-vision"
         ]
         if model not in valid_models:

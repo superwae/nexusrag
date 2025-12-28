@@ -25,6 +25,9 @@ werkzeug>=3.0.0
 striprtf>=0.0.22
 beautifulsoup4>=4.12.0
 
+# Image Processing (for Gemini Vision OCR)
+Pillow>=10.0.0                 # Image processing library (used with Gemini Vision API)
+
 # Authentication & Security
 pyjwt>=2.8.0
 bcrypt>=4.1.0

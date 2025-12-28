@@ -14,7 +14,7 @@ variables:
   - name: imageRepository
     value: 'rag-app'
   - name: containerRegistry
-    value: 'youmnaragacr.azurecr.io'
+    value: 'lynxaiacr.azurecr.io'
   - name: dockerfilePath
     value: '$(Build.SourcesDirectory)/Dockerfile'
   - name: tag
@@ -43,7 +43,7 @@ stages:
         scriptLocation: 'inlineScript'
         inlineScript: |
           # Login to ACR
-          az acr login --name youmnaragacr
+          az acr login --name lynxaiacr
 
           # Build and push image
           docker build --platform linux/amd64 -t $(containerRegistry)/$(imageRepository):$(tag) -t $(containerRegistry)/$(imageRepository):latest .

@@ -56,7 +56,7 @@ The CRM backend will start on `http://localhost:8080`.
 ## Frontend (Next.js)
 
 ```bash
-cd "/Users/wael/Documents/work/genral Rag/Genral Rag System/Enhanced-Frontend/YoumnaCore"
+cd "Enhanced-Frontend/LynxAICore"
 ```
 ```bash
 npm install
@@ -66,7 +66,7 @@ npm run dev
 ```
 **Or as a single command:**
 ```bash
-cd "/Users/wael/Documents/work/genral Rag/Genral Rag System/Enhanced-Frontend/YoumnaCore" && npm run dev
+cd "Enhanced-Frontend/LynxAICore" && npm run dev
 ```
 The frontend will start on `http://localhost:3000`.
 
@@ -105,6 +105,6 @@ cd "/Users/wael/Documents/work/genral Rag/Genral Rag System/CoreKnowledgeBase" &
 
 cd "/Users/wael/Documents/work/genral Rag/PythonReact/backend" && source venv/bin/activate && python main.py
 
-cd "/Users/wael/Documents/work/genral Rag/Genral Rag System/Enhanced-Frontend/YoumnaCore" && npm run dev
+cd "Enhanced-Frontend/LynxAICore" && npm run dev
 
 cd "/Users/wael/Documents/work/genral Rag/PythonReact/frontend" && npm install && npm run dev

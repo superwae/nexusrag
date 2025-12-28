@@ -25,7 +25,7 @@ variable "container_app_name" {
 variable "container_registry_name" {
   description = "Name of the Azure Container Registry"
   type        = string
-  default     = "youmnaragacr"
+  default     = "lynxaiacr"
 }
 
 variable "container_registry_rg" {
@@ -209,7 +209,7 @@ variable "email_from_name" {
 variable "frontend_url" {
   description = "Frontend URL for email links"
   type        = string
-  default     = "https://youmnagpt-dufbaghdfng4g8au.z01.azurefd.net"
+  default     = "https://lynxai.azurestaticapps.net"
 }
 
 # ==================== Rate Limiting Configuration ====================

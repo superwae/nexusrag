@@ -1,4 +1,4 @@
-# Azure DevOps Pipeline for YOUMNA AI - Backend (Flask API)
+# Azure DevOps Pipeline for LynxAI - Backend (Flask API)
 # This pipeline handles Backend deployment to Azure Container Apps
 
 trigger:
@@ -24,7 +24,7 @@ variables:
 
   # Backend (Container App) Variables
   backendImageRepository: 'rag-app'
-  containerRegistry: 'youmnaragacr.azurecr.io'
+  containerRegistry: 'lynxaiacr.azurecr.io'
   backendDockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
   backendResourceGroup: 'rag-app-rg'
   backendContainerApp: 'rag-app'
@@ -64,7 +64,7 @@ stages:
           echo "================================"
 
           # Login to ACR
-          az acr login --name youmnaragacr
+          az acr login --name lynxaiacr
 
           # Navigate to repository root
           cd $(Build.SourcesDirectory)

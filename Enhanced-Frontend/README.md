@@ -1,4 +1,4 @@
-# YOUMNA AI - Intelligent Document Assistant
+# LynxAI - Intelligent Document Assistant
 
 A full-stack AI-powered document assistant that combines RAG (Retrieval-Augmented Generation) with an intuitive web interface for intelligent document search and analysis.
 
@@ -6,7 +6,7 @@ A full-stack AI-powered document assistant that combines RAG (Retrieval-Augmente
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│              YOUMNA AI Platform                     │
+│              LynxAI Platform                        │
 ├─────────────────────────────────────────────────────┤
 │                                                     │
 │  ┌──────────────┐           ┌──────────────┐      │
@@ -29,7 +29,7 @@ Enhanced-Frontend/
 ├── .gitignore                   # Root gitignore
 ├── README.md                    # This file
 │
-└── YoumnaCore/                  # Frontend Application
+└── LynxAICore/                  # Frontend Application
     ├── src/
     │   ├── app/                 # Next.js pages
     │   ├── components/          # React components
@@ -56,7 +56,7 @@ Note: Backend (rag-project) is deployed separately.
 #### Start Frontend (Next.js)
 
 ```bash
-cd YoumnaCore
+cd LynxAICore
 
 # Install dependencies
 npm install
@@ -69,13 +69,13 @@ Frontend runs at: **http://localhost:3000**
 
 **Note:** Ensure your backend API URL is correctly configured in:
 
-- `YoumnaCore/src/config/api.ts` (for development)
+- `LynxAICore/src/config/api.ts` (for development)
 - Set `NEXT_PUBLIC_API_BASE_URL` environment variable (for build)
 
 ### Building for Production
 
 ```bash
-cd YoumnaCore
+cd LynxAICore
 
 # Install dependencies
 npm install
@@ -158,7 +158,7 @@ git push origin main
 
 ## 🌐 Deployed URLs
 
-- **Frontend**: https://youmna-frontend.azurewebsites.net
+- **Frontend**: https://lynxai.azurestaticapps.net
 - **Backend**: https://rag-app.orangefield-7fcf7876.uaenorth.azurecontainerapps.io
 
 ## 🔐 Environment Variables
@@ -190,7 +190,7 @@ python -m pytest tests/
 ### Frontend Tests
 
 ```bash
-cd YoumnaCore
+cd LynxAICore
 npm run test  # If tests are configured
 ```
 
@@ -206,10 +206,10 @@ curl http://localhost:3000
 
 ## 📚 Documentation
 
-- [Frontend Documentation](./YoumnaCore/README.md)
-- [Frontend Setup Guide](./YoumnaCore/SETUP_GUIDE.md)
-- [API Status Monitoring](./YoumnaCore/API_STATUS_MONITORING.md)
-- [Architecture Documentation](./YoumnaCore/ARCHITECTURE.md)
+- [Frontend Documentation](./LynxAICore/README.md)
+- [Frontend Setup Guide](./LynxAICore/SETUP_GUIDE.md)
+- [API Status Monitoring](./LynxAICore/API_STATUS_MONITORING.md)
+- [Architecture Documentation](./LynxAICore/ARCHITECTURE.md)
 - [Azure Pipeline](./azure-pipelines.yml)
 
 ## 🤝 Contributing
@@ -241,7 +241,7 @@ curl http://localhost:3000
 
 ### Frontend Issues
 
-- **Can't connect to backend**: Verify backend URL in `YoumnaCore/src/config/api.ts`
+- **Can't connect to backend**: Verify backend URL in `LynxAICore/src/config/api.ts`
 - **Build fails**: Check Node.js version (requires 18+)
 - **Port 3000 in use**: Run `lsof -ti:3000 | xargs kill -9`
 
@@ -283,4 +283,4 @@ For issues or questions:
 
 ---
 
-**Built with ❤️ by the YOUMNA AI Team**
+**Built with ❤️ by the LynxAI Team**

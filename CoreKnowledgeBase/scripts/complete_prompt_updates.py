@@ -1,5 +1,5 @@
 """
-Complete all remaining YOUMNA AI prompt updates
+Complete all remaining LynxAI prompt updates
 """
 
 def update_prompt_templates():
@@ -37,7 +37,7 @@ def update_prompt_templates():
         return False
 
     # Add import at top if not already there
-    import_line = "from .youmna_system_prompt import get_youmna_prompt_simple\n"
+    import_line = "from .lynxai_system_prompt import get_lynxai_prompt_simple\n"
     if import_line not in lines:
         # Find where to insert (after existing imports)
         insert_idx = 0
@@ -51,7 +51,7 @@ def update_prompt_templates():
 
     # Replace GENERAL_PROMPT
     new_general_prompt = '''GENERAL_PROMPT = {
-    "system": get_youmna_prompt_simple(),
+    "system": get_lynxai_prompt_simple(),
     "temperature": 0.3,
     "max_tokens": 16000
 }
@@ -75,51 +75,25 @@ def update_optimized_reasoning_agent():
         content = f.read()
 
     # Add import if not there
-    if 'from ..utils.youmna_system_prompt import get_youmna_prompt_simple' not in content:
+    if 'from ..utils.lynxai_system_prompt import get_lynxai_prompt_simple' not in content:
         # Find the imports section
         import_section_end = content.find('\n\nclass')
         if import_section_end > 0:
-            import_line = 'from ..utils.youmna_system_prompt import get_youmna_prompt_simple\n'
+            import_line = 'from ..utils.lynxai_system_prompt import get_lynxai_prompt_simple\n'
             content = content[:import_section_end] + '\n' + import_line + content[import_section_end:]
 
     # Replace inline system prompts with function call
-    # Pattern: system_prompt="""You are YOUMNA's Virtual EA Coach...."""
-
-    # Fallback prompt replacement
-    content = content.replace(
-        'system_prompt="""You are YOUMNA\'s Virtual EA Coach.\n\n**🚨 CRITICAL: USE CONTEXT EXACTLY AS PROVIDED**',
-        'system_prompt=get_youmna_prompt_simple() + """\n\n**Context from knowledge base:**'
-    )
-
-    # Find and replace the three main inline prompts
-    # This is complex, so let's do targeted replacements
-
-    # 1. Fallback generation prompt (around line 247)
-    old_fallback_start = '                system_prompt="""You are YOUMNA\'s Virtual EA Coach.'
-    new_fallback = '                system_prompt=get_youmna_prompt_simple(),'
-
-    # 2. Fast track prompt (around line 371)
-    old_fast_start = '                system_prompt="""You are YOUMNA\'s Virtual EA Coach.'
-    new_fast = '                system_prompt=get_youmna_prompt_simple(),'
-
-    # 3. Synthesis prompt (around line 574)
-    old_synth_start = '                system_prompt="""You are YOUMNA\'s Virtual EA Coach synthesizing information.'
-    new_synth = '                system_prompt=get_youmna_prompt_simple(),'
-
-    # For simplicity, let's replace all three with a regex-like approach
-    # Replace system_prompt="""...""" patterns with get_youmna_prompt_simple()
-
     import re
 
     # Pattern to match system_prompt="""...""" (multi-line)
-    pattern = r'system_prompt="""You are YOUMNA.*?""",'
+    pattern = r'system_prompt="""You are LynxAI.*?""",'
 
     # Count matches
     matches = re.findall(pattern, content, re.DOTALL)
     print(f"Found {len(matches)} inline system prompts to replace")
 
     # Replace all matches
-    content = re.sub(pattern, 'system_prompt=get_youmna_prompt_simple(),', content, flags=re.DOTALL)
+    content = re.sub(pattern, 'system_prompt=get_lynxai_prompt_simple(),', content, flags=re.DOTALL)
 
     with open(file_path, 'w') as f:
         f.write(content)
@@ -129,7 +103,7 @@ def update_optimized_reasoning_agent():
 
 
 if __name__ == "__main__":
-    print("🔄 Updating remaining YOUMNA AI prompts...")
+    print("🔄 Updating remaining LynxAI prompts...")
     print()
 
     success1 = update_prompt_templates()

@@ -1,0 +1,562 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* LynxAI Design System - Light Mode - Mint/Cyan Fresh Theme */
+    --background: 170 35% 97%;
+    --foreground: 200 25% 15%;
+    --card: 170 30% 99%;
+    --card-foreground: 200 25% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 25% 15%;
+
+    /* Primary: Fresh Mint Green */
+    --primary: 162 72% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Soft Cyan */
+    --secondary: 186 72% 52%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted: Light mint background */
+    --muted: 168 35% 94%;
+    --muted-foreground: 180 15% 40%;
+
+    /* Accent: Bright Cyan */
+    --accent: 190 80% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Status Colors */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 162 72% 47%;
+    --warning: 45 93% 47%;
+    --info: 199 89% 48%;
+
+    /* Borders - soft mint */
+    --border: 170 30% 85%;
+    --input: 170 30% 85%;
+
+    /* Ring: Primary mint */
+    --ring: 162 72% 47%;
+
+    /* Border Radius */
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* LynxAI Design System - Dark Mode - Emerald Theme */
+    --background: 166 40% 6%;
+    --foreground: 160 20% 96%;
+
+    --card: 166 35% 8%;
+    --card-foreground: 160 20% 96%;
+
+    --popover: 166 35% 8%;
+    --popover-foreground: 160 20% 96%;
+
+    /* Primary: Emerald */
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Teal */
+    --secondary: 168 76% 30%;
+    --secondary-foreground: 160 20% 96%;
+
+    /* Muted */
+    --muted: 166 30% 15%;
+    --muted-foreground: 160 15% 60%;
+
+    /* Accent: Cyan */
+    --accent: 175 70% 35%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Status Colors - Same as light mode */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 160 84% 39%;
+    --warning: 45 93% 47%;
+    --info: 199 89% 48%;
+
+    /* Borders */
+    --border: 166 25% 20%;
+    --input: 166 25% 20%;
+
+    --ring: 160 84% 39%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Enhanced LynxAI Design System Components */
+
+  /* Primary button - mint/cyan gradient */
+  .lynx-gradient {
+    background: linear-gradient(135deg, #2dd4bf 0%, #22d3ee 50%, #38bdf8 100%);
+    box-shadow: 0 4px 14px 0 rgba(45, 212, 191, 0.35);
+  }
+
+  .lynx-gradient:hover {
+    background: linear-gradient(135deg, #5eead4 0%, #67e8f9 50%, #7dd3fc 100%);
+    box-shadow: 0 8px 24px 0 rgba(34, 211, 238, 0.4);
+    transform: translateY(-1px);
+  }
+
+  .lynx-gradient-subtle {
+    background: linear-gradient(
+      135deg,
+      rgba(45, 212, 191, 0.12) 0%,
+      rgba(34, 211, 238, 0.12) 50%,
+      rgba(56, 189, 248, 0.12) 100%
+    );
+  }
+
+  /* Page background gradient */
+  .lynx-bg-gradient {
+    background: linear-gradient(135deg,
+      rgba(240, 253, 250, 1) 0%,
+      rgba(236, 254, 255, 1) 50%,
+      rgba(240, 249, 255, 1) 100%
+    );
+  }
+
+  /* Text with mint/cyan gradient */
+  .lynx-gradient-text {
+    @apply bg-gradient-to-r from-teal-500 via-cyan-500 to-sky-500 bg-clip-text text-transparent;
+  }
+
+  /* Enhanced professional shadows with depth */
+  .ai-glow {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  .ai-glow-soft {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  .ai-glow-intense {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Enhanced ChatGPT-like message styling */
+  .chat-message {
+    @apply relative rounded-2xl p-4 shadow-sm border transition-all duration-300 hover:shadow-md;
+  }
+
+  .chat-message.user {
+    @apply bg-gradient-to-br from-teal-400 via-cyan-400 to-sky-400 text-white ml-auto max-w-[80%] border-0 rounded-2xl rounded-br-md shadow-lg;
+  }
+
+  .chat-message.assistant {
+    @apply bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 mr-auto max-w-[80%] border border-teal-200 dark:border-teal-800/50 rounded-2xl rounded-bl-md hover:shadow-md;
+  }
+
+  /* Enhanced message bubbles with better styling */
+  .message-bubble {
+    @apply relative rounded-2xl p-4 max-w-[80%] break-words transition-all duration-300;
+  }
+
+  .message-bubble.user {
+    @apply bg-gradient-to-br from-teal-400 via-cyan-400 to-sky-400 text-white ml-auto rounded-br-md shadow-lg hover:shadow-xl;
+  }
+
+  .message-bubble.assistant {
+    @apply bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 mr-auto rounded-bl-md border border-teal-200 dark:border-teal-800/50 hover:shadow-md;
+  }
+
+  /* Enhanced typing indicator */
+  .typing-indicator {
+    @apply flex items-center space-x-1 text-slate-500 dark:text-slate-400;
+  }
+
+  .typing-dot {
+    @apply w-2 h-2 bg-cyan-500 rounded-full animate-bounce;
+  }
+
+  .typing-dot:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .typing-dot:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  /* Enhanced scrollbars with better styling */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-slate-100 dark:bg-slate-800 rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-slate-600 rounded-full hover:bg-slate-400 dark:hover:bg-slate-500;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-500;
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    @apply bg-white/80 backdrop-blur-lg border border-white/20;
+  }
+
+  .dark .glass {
+    @apply bg-gray-900/80 border-gray-700/20;
+  }
+
+  /* Message streaming animation */
+  .message-streaming {
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* Enhanced button styles - Professional Purple */
+  .btn-lynx {
+    @apply bg-primary hover:bg-primary/90 text-white font-semibold px-5 py-2.5 rounded transition-all duration-150;
+  }
+
+  .btn-lynx-outline {
+    @apply border border-primary text-primary hover:bg-primary/5 font-semibold px-5 py-2.5 rounded transition-all duration-150;
+  }
+
+  /* Status indicators */
+  .status-online {
+    @apply bg-green-500;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+  }
+
+  .status-offline {
+    @apply bg-gray-400;
+  }
+
+  .status-error {
+    @apply bg-red-500;
+  }
+
+  /* Loading skeleton */
+  .skeleton {
+    @apply bg-muted animate-pulse rounded;
+  }
+
+  /* Enhanced card styles - Professional */
+  .card-lynx {
+    @apply bg-card border border-border rounded-lg shadow-sm hover:shadow-md transition-all duration-200;
+  }
+
+  .card-lynx:hover {
+    @apply shadow-md;
+  }
+
+  .card-interactive {
+    @apply card-lynx cursor-pointer;
+  }
+
+  /* Message actions */
+  .message-actions {
+    @apply opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center space-x-1;
+  }
+
+  /* Enhanced input styles */
+  .input-lynx {
+    @apply w-full px-4 py-3 border border-input rounded-lg bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200;
+  }
+
+  /* Notification styles */
+  .notification {
+    @apply fixed top-4 right-4 z-50 max-w-sm w-full bg-card border border-border rounded-lg shadow-lg p-4 transform transition-all duration-300;
+  }
+
+  .notification.success {
+    @apply border-green-200 bg-green-50 dark:border-green-800 dark:bg-green-900/20;
+  }
+
+  .notification.error {
+    @apply border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-900/20;
+  }
+
+  .notification.warning {
+    @apply border-yellow-200 bg-yellow-50 dark:border-yellow-800 dark:bg-yellow-900/20;
+  }
+
+  .notification.info {
+    @apply border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-900/40;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.3s ease-out;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-bounce-gentle {
+    animation: bounceGentle 2s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulseSoft 2.5s ease-in-out infinite;
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-scaleIn {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+  }
+  
+  .animate-slideUp {
+    animation: slideUp 0.5s ease-out;
+  }
+  
+  .animate-slideIn {
+    animation: slideIn 0.4s ease-out;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
+  }
+  
+  .animate-wave {
+    animation: wave 2.5s ease-in-out infinite;
+  }
+  
+  .animate-rotate {
+    animation: rotate 20s linear infinite;
+  }
+  
+  .animate-blob {
+    animation: blob 7s infinite;
+  }
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bounceGentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(5, 150, 105, 0.5), 0 0 40px rgba(16, 185, 129, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(52, 211, 153, 0.7), 0 0 60px rgba(20, 184, 166, 0.5);
+  }
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+/* Responsive design helpers */
+@media (max-width: 768px) {
+  .chat-message {
+    @apply max-w-[95%];
+  }
+
+  .message-actions {
+    @apply opacity-100;
+  }
+}
+
+/* Dark mode enhancements */
+@media (prefers-color-scheme: dark) {
+  .glass {
+    @apply bg-gray-900/80 border-gray-700/20;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Tab transition animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.tab-enter {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.tab-exit {
+  animation: fadeOut 0.15s ease-in;
+}

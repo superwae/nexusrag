@@ -39,7 +39,7 @@ The Container App is configured with:
 3. Existing Azure resources:
    - Resource Group: `rag-app-rg`
    - Container App Environment: `rag-app-env`
-   - Container Registry: `youmnaragacr`
+   - Container Registry: `lynxaiacr`
 
 ## Usage
 
@@ -56,7 +56,7 @@ Edit `terraform.tfvars` with your actual secrets:
 ```hcl
 openai_api_key              = "sk-proj-..."
 notion_api_key              = "ntn_..."
-qdrant_url                  = "http://youmna-qdrant.uaenorth.azurecontainer.io:6333"
+qdrant_url                  = "http://lynxai-qdrant.uaenorth.azurecontainer.io:6333"
 postgres_connection_string  = "postgresql://ragadmin:password@host:5432/rag_auth_db?sslmode=require"
 ```
 

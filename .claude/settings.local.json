@@ -8,7 +8,25 @@
       "Bash(python:*)",
       "Bash(npm run build:*)",
       "Bash(findstr:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(cat:*)",
+      "Bash(pip install:*)",
+      "Bash(docker ps:*)",
+      "Bash(docker exec:*)",
+      "Bash(docker stop:*)",
+      "Bash(docker rm:*)",
+      "Bash(docker volume rm:*)",
+      "Bash(docker-compose up:*)",
+      "Bash(docker logs:*)",
+      "Bash(docker-compose down:*)",
+      "Bash(docker start:*)",
+      "Bash(docker inspect:*)",
+      "Bash(dir \"d:\\\\NexusRAG\\\\NexusRAG\\\\nexus\\\\Enhanced-Frontend\\\\YoumnaCore\\\\src\\\\components\\\\layout\" /b)",
+      "Bash(del \"d:\\\\NexusRAG\\\\NexusRAG\\\\nexus\\\\CoreKnowledgeBase\\\\src\\\\rag_knowledge_base\\\\utils\\\\youmna_system_prompt.py\")",
+      "Bash(ren YoumnaCore LynxAICore)",
+      "Bash(powershell -Command:*)",
+      "Bash(git config:*)",
+      "Bash(git remote add:*)"
     ]
   }
 }

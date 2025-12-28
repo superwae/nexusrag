@@ -249,5 +249,11 @@ def get_file_extension(file_path: str) -> str:
 
 def is_supported_file(file_path: str) -> bool:
     """Check if file type is supported for ingestion"""
-    supported_extensions = {'.pdf', '.docx', '.doc', '.txt', '.json', '.csv', '.sql', '.html', '.htm'}
+    supported_extensions = {'.pdf', '.docx', '.doc', '.txt', '.json', '.csv', '.sql', '.html', '.htm', '.png', '.jpg', '.jpeg', '.bmp', '.webp', '.tiff', '.tif'}
     return get_file_extension(file_path) in supported_extensions
+
+
+def is_image_file(file_path: str) -> bool:
+    """Check if file is an image that requires AI text extraction"""
+    image_extensions = {'.png', '.jpg', '.jpeg', '.bmp', '.webp', '.tiff', '.tif'}
+    return get_file_extension(file_path) in image_extensions

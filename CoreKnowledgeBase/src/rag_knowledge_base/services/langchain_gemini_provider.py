@@ -1,4 +1,4 @@
-"""LangChain-based Google Gemini provider for LLM operations"""
+"""LangChain-based Google Gemini provider for LLM operations with OpenAI fallback"""
 import logging
 from typing import Dict, List, Any, Generator
 import sys
@@ -15,17 +15,29 @@ from .exceptions import GeminiProviderError
 # Configure logger
 logger = logging.getLogger(__name__)
 
+# Check if OpenAI is available for fallback
+try:
+    from openai import OpenAI
+    from config.config import OPENAI_API_KEY
+    OPENAI_FALLBACK_AVAILABLE = bool(OPENAI_API_KEY)
+    if not OPENAI_FALLBACK_AVAILABLE:
+        logger.warning("OpenAI fallback not available - OPENAI_API_KEY not set")
+except ImportError:
+    OPENAI_FALLBACK_AVAILABLE = False
+    OPENAI_API_KEY = None
+    logger.warning("OpenAI package not installed - fallback not available")
+
 
 class LangChainGeminiProvider(LLMProvider):
-    """LangChain-based Google Gemini implementation of the LLM provider interface"""
+    """LangChain-based Google Gemini implementation of the LLM provider interface with OpenAI fallback"""
 
-    def __init__(self, api_key: str, model: str = "gemini-1.5-flash"):
+    def __init__(self, api_key: str, model: str = "gemini-2.0-flash"):
         """
-        Initialize LangChain Gemini provider
+        Initialize LangChain Gemini provider with OpenAI fallback
 
         Args:
             api_key: Google AI API key
-            model: Model name (e.g., 'gemini-1.5-flash', 'gemini-1.5-pro', 'gemini-2.0-flash')
+            model: Model name (e.g., 'gemini-2.0-flash', 'gemini-1.5-pro')
         """
         if not api_key or api_key == "YOUR_GEMINI_API_KEY_HERE":
             raise GeminiProviderError(
@@ -35,6 +47,12 @@ class LangChainGeminiProvider(LLMProvider):
         self.api_key = api_key
         self.model_name = model
         self.provider_name = "langchain_gemini"
+
+        # Initialize OpenAI client for fallback
+        self.openai_client = None
+        if OPENAI_FALLBACK_AVAILABLE:
+            self.openai_client = OpenAI(api_key=OPENAI_API_KEY)
+            logger.info("OpenAI fallback initialized for Gemini provider")
 
         # Import LangChain dependencies
         try:
@@ -167,6 +185,106 @@ class LangChainGeminiProvider(LLMProvider):
         except Exception as e:
             logger.error(f"Error in LangChain Gemini streaming: {e}", exc_info=True)
             raise GeminiProviderError(f"Failed to stream response: {e}") from e
+
+    def _openai_chat_stream_fallback(self, messages: List[Dict[str, str]],
+                                       temperature: float = 0.3, max_tokens: int = 800) -> Generator[str, None, None]:
+        """Fallback to OpenAI for streaming chat response when Gemini fails"""
+        if not self.openai_client:
+            raise GeminiProviderError("OpenAI fallback not available - no API key configured")
+
+        print(f"\n[DEBUG - OpenAI Fallback] Sending {len(messages)} messages to OpenAI GPT-4o:")
+        for i, msg in enumerate(messages):
+            role = msg.get('role', 'unknown')
+            content = msg.get('content', '')
+            content_preview = content[:100].replace('\n', ' ') if content else ''
+            print(f"  [{i}] {role}: {content_preview}...")
+
+        response = self.openai_client.chat.completions.create(
+            model="gpt-4o",
+            messages=messages,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            stream=True
+        )
+
+        for chunk in response:
+            if chunk.choices[0].delta.content:
+                yield chunk.choices[0].delta.content
+
+    def generate_chat_response_stream(self, messages: List[Dict[str, str]],
+                                     temperature: float = 0.3, max_tokens: int = 800) -> Generator[str, None, None]:
+        """Generate a streaming chat response using LangChain with Gemini and conversation history.
+        Falls back to OpenAI if Gemini fails (quota exceeded, rate limit, or model not found)."""
+        gemini_error = None
+
+        # Try Gemini first
+        try:
+            if self.llm is not None:
+                # Use LangChain streaming with chat format
+                from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
+
+                # DEBUG: Log messages being sent to Gemini
+                print(f"\n[DEBUG - Gemini] Sending {len(messages)} messages to Gemini:")
+                for i, msg in enumerate(messages):
+                    role = msg.get('role', 'unknown')
+                    content = msg.get('content', '')
+                    content_preview = content[:100].replace('\n', ' ') if content else ''
+                    print(f"  [{i}] {role}: {content_preview}...")
+
+                langchain_messages = []
+                for msg in messages:
+                    role = msg.get("role", "user")
+                    content = msg.get("content", "")
+
+                    if role == "system":
+                        langchain_messages.append(SystemMessage(content=content))
+                    elif role == "user":
+                        langchain_messages.append(HumanMessage(content=content))
+                    elif role == "assistant":
+                        langchain_messages.append(AIMessage(content=content))
+
+                self.llm.temperature = temperature
+
+                for chunk in self.llm.stream(langchain_messages):
+                    if chunk.content:
+                        yield chunk.content
+                return  # Success - exit the method
+            else:
+                # No LangChain LLM, try fallback
+                response = self.generate_chat_response(messages, temperature, max_tokens)
+                yield response
+                return
+
+        except Exception as e:
+            gemini_error = e
+            error_str = str(e)
+            # Check for quota exceeded, rate limit, or model not found errors
+            if "429" in error_str or "quota" in error_str.lower() or "rate" in error_str.lower():
+                logger.warning(f"Gemini quota/rate limit exceeded, falling back to OpenAI: {error_str[:200]}")
+                print(f"\n⚠️  Gemini quota exceeded, falling back to OpenAI...")
+            elif "404" in error_str or "not found" in error_str.lower():
+                logger.warning(f"Gemini model not found, falling back to OpenAI: {error_str[:200]}")
+                print(f"\n⚠️  Gemini model not found, falling back to OpenAI...")
+            else:
+                logger.warning(f"Gemini failed, falling back to OpenAI: {error_str[:200]}")
+                print(f"\n⚠️  Gemini failed, falling back to OpenAI...")
+
+        # Try OpenAI fallback
+        if self.openai_client:
+            try:
+                print(f"✅ Using OpenAI GPT-4o as fallback")
+                for chunk in self._openai_chat_stream_fallback(messages, temperature, max_tokens):
+                    yield chunk
+                return
+            except Exception as openai_error:
+                logger.error(f"OpenAI fallback also failed: {openai_error}", exc_info=True)
+                raise GeminiProviderError(
+                    f"Both Gemini and OpenAI failed. Gemini: {gemini_error}, OpenAI: {openai_error}"
+                ) from openai_error
+        else:
+            # No OpenAI fallback available
+            logger.error(f"Gemini failed and OpenAI fallback not available: {gemini_error}", exc_info=True)
+            raise GeminiProviderError(f"Failed to stream chat response: {gemini_error}") from gemini_error
 
     def generate_json_response(self, system_prompt: str, user_prompt: str,
                               temperature: float = 0.3, max_tokens: int = 800) -> Dict[str, Any]:

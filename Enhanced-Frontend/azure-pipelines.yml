@@ -1,4 +1,4 @@
-# Azure DevOps Pipeline for YOUMNA AI Frontend Deployment
+# Azure DevOps Pipeline for LynxAI Frontend Deployment
 # This pipeline deploys the Next.js frontend to Azure Static Web Apps
 
 name: frontend-$(Date:yyyyMMdd)-$(Rev:r)
@@ -28,15 +28,15 @@ variables:
   azureSubscriptionId: "99e79509-b688-4a9d-bfd5-0c8d17177f4c"
 
   # Backend URL (custom domain)
-  backendUrl: "https://api.youmnagpt.com"
+  backendUrl: "https://api.lynxai.com"
 
   # Azure Static Web App Variables
-  staticWebAppName: "youmnagpt"
+  staticWebAppName: "lynxai"
   staticWebAppResourceGroup: "rag-app-rg"
-  staticWebAppUrl: "https://youmnagpt-dufbaghdfng4g8au.z01.azurefd.net"
+  staticWebAppUrl: "https://lynxai.azurestaticapps.net"
 
   # Frontend Path
-  frontendPath: "$(Build.SourcesDirectory)/YoumnaCore"
+  frontendPath: "$(Build.SourcesDirectory)/LynxAICore"
 
   # Common Variables
   vmImageName: "ubuntu-latest"
@@ -64,7 +64,7 @@ stages:
           - task: Cache@2
             displayName: "Cache node_modules"
             inputs:
-              key: 'npm-v5 | "$(Agent.OS)" | YoumnaCore/package-lock.json'
+              key: 'npm-v5 | "$(Agent.OS)" | frontend/package-lock.json'
               path: "$(frontendPath)/node_modules"
               restoreKeys: |
                 npm-v4 | "$(Agent.OS)"

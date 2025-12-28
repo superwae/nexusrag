@@ -1,10 +1,10 @@
 """
-Script to update YOUMNA prompts in service files
+Script to update LynxAI prompts in service files
 """
 import re
 
 def update_unified_gpt5_service():
-    """Update the _build_youmna_system_prompt_with_tools method"""
+    """Update the _build_lynxai_system_prompt_with_tools method"""
     file_path = "src/rag_knowledge_base/services/unified_gpt5_service.py"
 
     with open(file_path, 'r') as f:
@@ -12,19 +12,19 @@ def update_unified_gpt5_service():
 
     # Find and replace the method
     # Pattern: from method definition to the closing triple quotes and newline before next method
-    pattern = r'(    def _build_youmna_system_prompt_with_tools\(self\) -> str:\s*"""[^"]*"""\s*return """)(.*?)("""\s*\n\s*def )'
+    pattern = r'(    def _build_lynxai_system_prompt_with_tools\(self\) -> str:\s*"""[^"]*"""\s*return """)(.*?)("""\s*\n\s*def )'
 
     replacement = r'\1' + 'REPLACED_BY_IMPORT' + r'\3'
 
     # First, let's just replace the return statement
-    new_method = '''    def _build_youmna_system_prompt_with_tools(self) -> str:
+    new_method = '''    def _build_lynxai_system_prompt_with_tools(self) -> str:
         """
-        Build YOUMNA system prompt for function calling approach
+        Build LynxAI system prompt for function calling approach
         """
-        return get_youmna_prompt_with_tools()'''
+        return get_lynxai_prompt_with_tools()'''
 
     # Find the method start
-    method_start = content.find('    def _build_youmna_system_prompt_with_tools(self) -> str:')
+    method_start = content.find('    def _build_lynxai_system_prompt_with_tools(self) -> str:')
     if method_start == -1:
         print("Method not found!")
         return False

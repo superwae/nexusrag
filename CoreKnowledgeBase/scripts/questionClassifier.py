@@ -16,7 +16,7 @@ load_dotenv()
 openai_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 # PostgreSQL connection parameters
-DB_HOST = os.getenv("DB_HOST", "youmna-rag-auth-db.postgres.database.azure.com")  # Changed from "postgresql" to "localhost"
+DB_HOST = os.getenv("DB_HOST", "lynxai-rag-auth-db.postgres.database.azure.com")  # Changed from "postgresql" to "localhost"
 DB_PORT = os.getenv("DB_PORT", "5432")
 DB_NAME = os.getenv("DB_NAME", "rag_auth_db")
 DB_USER = os.getenv("DB_USER", "ragadmin")
@@ -242,7 +242,7 @@ def load_template_content(template_url: str):
         # Extract filename from URL
         if template_url.startswith("http://") or template_url.startswith("https://"):
             # Extract filename from URL
-            # Example: https://youmnaragstorage.blob.core.windows.net/search-templates/Bio_template.html
+            # Example: https://lynxaistorage.blob.core.windows.net/search-templates/Bio_template.html
             blob_name = template_url.split('/')[-1]
             # URL-decode the blob name (convert %20 to spaces, %28 to (, etc.)
             blob_name = unquote(blob_name)
