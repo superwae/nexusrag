@@ -15,8 +15,13 @@ load_dotenv()
 CURRENT_DATABASE = os.getenv("CURRENT_DATABASE", "qdrant")
 
 # --- Embedding Configuration ---
-EMBEDDING_MODEL = "text-embedding-3-large"
-EMBEDDING_DIMENSION = 3072  # dimension for text-embedding-3-large
+# Provider: "gemini" (recommended) or "openai"
+# - gemini: Uses gemini-embedding-001 (3072D) - uses GEMINI_API_KEY
+# - openai: Uses text-embedding-3-large (3072D) - uses OPENAI_API_KEY
+# The other provider is used as fallback if primary fails
+EMBEDDING_PROVIDER = os.getenv("EMBEDDING_PROVIDER", "gemini")
+EMBEDDING_MODEL = "text-embedding-3-large"  # OpenAI model (used when provider=openai or as fallback)
+EMBEDDING_DIMENSION = 3072  # Both Gemini and OpenAI support 3072 dimensions
 CHUNK_SIZE = 800  # characters per chunk
 CHUNK_OVERLAP = 200  # characters of overlap between chunks (25% overlap recommended)
 # --- Retrieval / RAG Defaults ---
@@ -221,13 +226,16 @@ WHATSAPP_ACCESS_TOKEN = os.getenv("WHATSAPP_ACCESS_TOKEN")
 WHATSAPP_API_BASE_URL = os.getenv("WHATSAPP_API_BASE_URL", "https://graph.facebook.com/v20.0")
 # WhatsApp Flow Mode: "traditional" (menu-based navigation) or "llm" (LLM-based free-form ordering)
 WHATSAPP_LLM_MODE = os.getenv("WHATSAPP_LLM_MODE", "traditional").lower()  # "traditional" or "llm"
+# WhatsApp Message Handling Mode: "direct" (pass to AI service) or "flow" (use node-based flows)
+WHATSAPP_MESSAGE_MODE = os.getenv("WHATSAPP_MESSAGE_MODE", "flow").lower()  # "direct" or "flow"
 
 WHATSAPP_CONFIG = {
     "phone_number_id": WHATSAPP_PHONE_NUMBER_ID,
     "verify_token": WHATSAPP_VERIFY_TOKEN,
     "access_token": WHATSAPP_ACCESS_TOKEN,
     "api_base_url": WHATSAPP_API_BASE_URL,
-    "llm_mode": WHATSAPP_LLM_MODE
+    "llm_mode": WHATSAPP_LLM_MODE,
+    "message_mode": WHATSAPP_MESSAGE_MODE  # "direct" or "flow"
 }
 
 # --- Dynamic top_k initialization ---

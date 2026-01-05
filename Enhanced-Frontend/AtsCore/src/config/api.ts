@@ -36,6 +36,9 @@ export const API_CONFIG = {
     CONVERSATION_MESSAGES: "/conversations/:id/messages",
     CONVERSATION_DELETE: "/conversations/:id",
     CONVERSATION_UPDATE: "/conversations/:id", // PUT endpoint for updating conversation
+
+    // WhatsApp config endpoint
+    WHATSAPP_CONFIG: "/api/whatsapp/config",
   },
   TIMEOUT: 60000, // 60 seconds
 };

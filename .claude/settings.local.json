@@ -26,7 +26,9 @@
       "Bash(ren YoumnaCore LynxAICore)",
       "Bash(powershell -Command:*)",
       "Bash(git config:*)",
-      "Bash(git remote add:*)"
+      "Bash(git remote add:*)",
+      "Bash(cd:*)",
+      "Bash(dir \"d:\\\\NexusRAG\\\\NexusRAG\\\\nexus\\\\CoreKnowledgeBase\\\\rag_test_results_*.txt\" /b /o-d)"
     ]
   }
 }

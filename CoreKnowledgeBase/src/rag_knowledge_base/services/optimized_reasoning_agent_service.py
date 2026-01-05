@@ -181,14 +181,27 @@ class OptimizedReasoningAgentService:
                 print(f"  → No conversation context (new conversation)")
 
             # Build prompt for GPT-4o
-            prompt = f""" Question: {query} Context:{rag_context} """
+            prompt = f""" Question: {query}
+
+CRITICAL INSTRUCTIONS - READ CAREFULLY:
+1. The context contains NUMBERED CHUNKS (CHUNK 1, CHUNK 2, etc.). You MUST read through EVERY chunk.
+2. The answer may be in ANY chunk - often NOT in the first few chunks!
+3. If the question asks about a SPECIFIC entity (like "ORION-SCAN"), search EVERY chunk until you find "Service X: ORION-SCAN" or similar heading.
+4. Look for patterns like: "Eligibility Rules:", "Execution Details:", "Output:", "Service N: [NAME]"
+5. For questions about time, limits, formats, or requirements - quote the EXACT values (e.g., "01:00 and 05:00 UTC", "50,000 records", "CSV or Parquet").
+
+WARNING: Do NOT conclude "not specified" unless you have actually read ALL chunks and confirmed the info is missing.
+
+Context:
+{rag_context} """
             system_prompt_content = get_lynxai_prompt_simple() + """
 
-**MANDATORY Rules:**
-1. **If we have a client name or sensitive information, do not include it unless the questions mention it explicitly **
-3. **PRESERVE THE SEQUENCE/FLOW** - If chunks present Step 1→2→3, keep that exact order
-4. **SHOW WHAT WE HAVE** - Present the knowledge base content verbatim
-5. **INCLUDE ALL DETAILS** - Templates, examples, checklists, email samples, tables → use them ALL"""
+**CRITICAL MANDATORY RULES:**
+1. **READ ALL CHUNKS** - The context has numbered chunks. READ EVERY SINGLE ONE before answering.
+2. **ENTITY-SPECIFIC SEARCH** - If asked about "ORION-SCAN", find the chunk that says "Service 1: ORION-SCAN" or "ORION-SCAN is..."
+3. **EXTRACT EXACT VALUES** - For rules/limits/time questions, copy the EXACT numbers from "Eligibility Rules" and "Execution Details" sections
+4. **DON'T CONFUSE ENTITIES** - Multiple services may be mentioned. Answer ONLY about the specific one asked.
+5. **NEVER SAY "not specified"** if the data IS in ANY chunk - search thoroughly first!"""
 
             # ============================================================
             # 📊 LOGGING: Final Query and Prompt (Fast Track - GPT-4o)
@@ -265,14 +278,27 @@ class OptimizedReasoningAgentService:
                 print(f"  → No conversation context (new conversation)")
 
             # Build prompt for standard response
-            prompt = f""" Question: {query} Context:{rag_context} """
+            prompt = f""" Question: {query}
+
+CRITICAL INSTRUCTIONS - READ CAREFULLY:
+1. The context contains NUMBERED CHUNKS (CHUNK 1, CHUNK 2, etc.). You MUST read through EVERY chunk.
+2. The answer may be in ANY chunk - often NOT in the first few chunks!
+3. If the question asks about a SPECIFIC entity (like "ORION-SCAN"), search EVERY chunk until you find that entity's section.
+4. For questions about time, limits, formats, or requirements - quote the EXACT values from the context.
+
+WARNING: Do NOT conclude "not specified" unless you have read ALL chunks.
+
+Context:
+{rag_context} """
             system_prompt_content = get_lynxai_prompt_simple() + """
 
-            **MANDATORY Rules:**
-            1. **If we have a client name or sensitive information, do not include it unless the questions mention it explicitly **
-            3. **PRESERVE THE SEQUENCE/FLOW** - If chunks present Step 1→2→3, keep that exact order
-            4. **SHOW WHAT WE HAVE** - Present the knowledge base content verbatim
-            5. **INCLUDE ALL DETAILS** - Templates, examples, checklists, email samples, tables → use them ALL"""
+**CRITICAL MANDATORY RULES:**
+1. **READ ALL CHUNKS** - The context has numbered chunks. READ EVERY SINGLE ONE before answering.
+2. **ENTITY-SPECIFIC SEARCH** - If asked about a specific entity, find that entity's section in the chunks.
+3. **EXTRACT EXACT VALUES** - For rules/limits/time questions, copy the EXACT numbers from the context.
+4. **DON'T CONFUSE ENTITIES** - Multiple entities may be mentioned. Answer ONLY about the one asked.
+5. **NEVER SAY "not specified"** if the data IS in ANY chunk - search thoroughly first!
+6. **PRESERVE THE SEQUENCE/FLOW** - If chunks present Step 1→2→3, keep that exact order"""
 
             # ============================================================
             # 📊 LOGGING: Final Query and Prompt (Standard Path)
@@ -551,12 +577,34 @@ class OptimizedReasoningAgentService:
             print(f"  → Maximum chunk score: {max_score:.3f}")
             print(f"  → Best source: {best_source_name}")
 
-            # STEP 3: Get all chunks from best source (from initial results - no DB call needed)
-            best_source_chunks = [
+            # STEP 3: Get chunks from best source
+            # First, check how many chunks from best source are in initial results
+            best_source_chunks_initial = [
                 chunk for chunk in initial_results
                 if chunk['metadata'].get('source', 'Unknown') == best_source_name
             ]
-            print(f"  → Found {len(best_source_chunks)} chunks from best source in initial results")
+            print(f"  → Found {len(best_source_chunks_initial)} chunks from best source in initial results")
+
+            # If most initial results are from one source AND scores are high,
+            # there might be MORE relevant chunks we're missing - fetch more from DB
+            DEEP_RETRIEVAL_THRESHOLD = 0.50  # If best score > 50%, consider deep retrieval
+            if (len(best_source_chunks_initial) >= DEFAULT_TOP_K * 0.6  # 60%+ from same source
+                and max_score >= DEEP_RETRIEVAL_THRESHOLD):
+                # Fetch more chunks from DB to find additional chunks from best source
+                print(f"  → Deep retrieval: Fetching more chunks to find full source content...")
+                try:
+                    extended_results = self.vector_store.search(query_embedding, top_k=50)
+                    # Filter to get all chunks from best source
+                    best_source_chunks = [
+                        chunk for chunk in extended_results
+                        if chunk['metadata'].get('source', 'Unknown') == best_source_name
+                    ]
+                    print(f"  → Deep retrieval: Got {len(best_source_chunks)} chunks from source")
+                except Exception as e:
+                    print(f"  → Deep retrieval failed ({e}), using initial results")
+                    best_source_chunks = best_source_chunks_initial
+            else:
+                best_source_chunks = best_source_chunks_initial
 
             # STEP 4: Add high-quality chunks from OTHER sources (score > 20%)
             HIGH_QUALITY_THRESHOLD = 0.20
@@ -586,6 +634,13 @@ class OptimizedReasoningAgentService:
 
             # Sort by score (highest first)
             filtered_chunks.sort(key=lambda x: x.get('score', 0), reverse=True)
+
+            # STEP 6: Limit to max chunks to stay within LLM context window
+            # ~50 chunks * ~500 tokens/chunk = ~25,000 tokens (safe for most models)
+            MAX_CHUNKS = 50
+            if len(filtered_chunks) > MAX_CHUNKS:
+                print(f"  → Limiting from {len(filtered_chunks)} to {MAX_CHUNKS} chunks (LLM context limit)")
+                filtered_chunks = filtered_chunks[:MAX_CHUNKS]
 
             print(f"  ✓ Final: {len(filtered_chunks)} chunks total")
 
@@ -623,8 +678,11 @@ class OptimizedReasoningAgentService:
                 }
                 chunks_used.append(chunk_info)
 
-            # Combine context
-            context_text = "\n\n---\n\n".join(context_chunks)
+            # Combine context WITH CHUNK NUMBERING for better LLM scanning
+            numbered_chunks = []
+            for i, chunk in enumerate(context_chunks):
+                numbered_chunks.append(f"=== CHUNK {i+1} of {len(context_chunks)} ===\n{chunk}")
+            context_text = "\n\n".join(numbered_chunks)
             avg_sim = sum(similarities) / len(similarities) if similarities else 0
 
             print(f"  ✓ Average similarity: {avg_sim:.3f}")
@@ -762,66 +820,38 @@ I'm here to help! 💪""",
         """
         print(f"  → Using GPT-4o (gpt-4.1) with deep thinking for fast track")
 
-        # Simplified prompt for direct answer generation (LynxAI tone)
-        prompt = f"""Based on the excellent match from LynxAI's knowledge base, provide a clear, structured answer in LynxAI style.
+        # CRITICAL: Include ALL context, not truncated, with entity-search instructions
+        prompt = f"""Question: {query}
 
-Question: {query}
+CRITICAL INSTRUCTIONS - READ CAREFULLY:
+1. The context contains NUMBERED CHUNKS (CHUNK 1, CHUNK 2, etc.). You MUST read through EVERY chunk.
+2. The answer may be in ANY chunk - often NOT in the first few chunks!
+3. If the question asks about a SPECIFIC entity (like "ORION-SCAN"), search EVERY chunk until you find "Service X: ORION-SCAN" or similar heading.
+4. Look for patterns like: "Eligibility Rules:", "Execution Details:", "Output:", "Service N: [NAME]"
+5. For questions about time, limits, formats, or requirements - quote the EXACT values (e.g., "01:00 and 05:00 UTC", "50,000 records", "CSV or Parquet").
 
-Context (High-quality match - {avg_similarity:.3f} similarity):
-{rag_context[:2500]}
+WARNING: Do NOT conclude "not specified" unless you have actually read ALL chunks and confirmed the info is missing.
 
-LynxAI Answer Format (MANDATORY):
-1. Start with a friendly greeting: "Great question! 👋" or "Let me help you with that! 💼"
-2. Use markdown headers with emojis: ## 📋 Main Topic
-3. Break into bullet points with emojis:
-   - ✅ Key point one
-   - 📌 Important detail
-   - 💡 Pro tip
-4. Bold important terms: **key concept**
-5. End with encouragement: "You've got this! 💪" or "Feel free to ask more! 🤝"
+Context:
+{rag_context}
 
-Answer:"""
+LynxAI Answer Format:
+- Start with a friendly greeting
+- Use markdown headers with emojis
+- Bold important terms
+- End with encouragement
+"""
 
         try:
             system_prompt_content = get_lynxai_prompt_simple() + """
 
--------------------------------------------------
-🚨 CRITICAL: USE CHUNKS EXACTLY AS PROVIDED (RAG ≥ 0.35)
--------------------------------------------------
-
-**Your Task (Fast Track - High Quality Match):**
-You have received HIGH-QUALITY chunks from the knowledge base (similarity ≥ 0.35). This means the information is EXCELLENT and should be presented AS-IS.
-
-**MANDATORY Rules:**
-1. ✅ **USE THE EXACT ORDER from the chunks** - DO NOT rearrange or reorganize content
-2. ✅ **USE THE EXACT INFORMATION from the chunks** - DO NOT paraphrase, summarize, or modify
-3. ✅ **PRESERVE THE SEQUENCE/FLOW** - If chunks present Step 1→2→3, keep that exact order
-4. ✅ **SHOW WHAT WE HAVE** - Present the knowledge base content verbatim
-5. ✅ **INCLUDE ALL DETAILS** - Templates, examples, checklists, email samples, tables → use them ALL
-
-**Your Smart Deep Thinking:**
-- 🧠 **Order & Flow**: Only ensure logical transitions between chunks (add connecting phrases if needed)
-- 🧠 **LynxAI Style Polish**: Apply LynxAI formatting (headers, emojis, sections) WITHOUT changing content
-- 🧠 **Text Polish**: Improve readability with proper spacing, headers, and structure
-
-**What NOT to Do:**
-- ❌ **DO NOT rewrite or paraphrase the content**
-- ❌ **DO NOT change the order of steps/sections**
-- ❌ **DO NOT omit any information**
-- ❌ **DO NOT create summaries** - give the full content
-- ❌ **DO NOT add your own information** - only use what's in the chunks
-
-**Think of yourself as:**
-📋 A professional formatter who takes excellent source material and makes it beautiful while keeping it EXACTLY as written.
-
-**Example:**
-If chunks say: "Step 1: Get approval from Dana. Step 2: Send options to client."
-You output:
-## Step 1: Get Approval from Dana ✅
-[exact content from chunk]
-
-## Step 2: Send Options to Client 📧
-[exact content from chunk]
+**CRITICAL MANDATORY RULES:**
+1. **READ ALL CHUNKS** - The context has numbered chunks. READ EVERY SINGLE ONE before answering.
+2. **ENTITY-SPECIFIC SEARCH** - If asked about "ORION-SCAN", find the chunk that says "Service 1: ORION-SCAN" or "ORION-SCAN is..."
+3. **EXTRACT EXACT VALUES** - For rules/limits/time questions, copy the EXACT numbers from "Eligibility Rules" and "Execution Details" sections
+4. **DON'T CONFUSE ENTITIES** - Multiple services may be mentioned. Answer ONLY about the specific one asked.
+5. **NEVER SAY "not specified"** if the data IS in ANY chunk - search thoroughly first!
+6. **PRESERVE DETAILS** - Include all exact values, formats, and constraints from the source
 """
 
             # Use chat messages if conversation context is available

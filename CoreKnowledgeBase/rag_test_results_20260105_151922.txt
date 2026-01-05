@@ -1,0 +1,1026 @@
+================================================================================
+RAG TEST SUITE RESULTS
+Timestamp: 2026-01-05 15:21:47
+================================================================================
+
+SUMMARY
+----------------------------------------
+Total Tests: 19
+Passed: 19 (100.0%)
+Failed: 0 (0.0%)
+
+BY CATEGORY
+----------------------------------------
+ATLAS-FUSE: 2/2 (100%)
+Cross-Service: 3/3 (100%)
+LUMEN-TRACE: 3/3 (100%)
+NOX-VERIFY: 4/4 (100%)
+ORION-SCAN: 4/4 (100%)
+VEGA-PREDICT: 3/3 (100%)
+
+================================================================================
+DETAILED RESULTS
+================================================================================
+
+================================================================================
+TEST #1: [PASS] ORION-SCAN
+================================================================================
+
+QUESTION:
+What input formats are accepted by ORION-SCAN?
+
+EXPECTED ANSWER:
+CSV or Parquet
+
+ACTUAL ANSWER:
+Hello! Great question about ORION-SCAN's input formats. Let's break it down 👇
+
+## 🗂️ Accepted Input Formats for ORION-SCAN
+
+Based on the official documentation:
+
+### **Eligibility Rules for ORION-SCAN**
+- **Input format must be CSV or Parquet.**
+- Dataset must contain at least 50,000 records.
+- Datasets generated before 2022 are rejected automatically.
+
+You can find this information in both **Chunk 6** and **Chunk 10** of the context.
+
+---
+
+### **Summary Table**
+
+| Requirement         | Value                  |
+|---------------------|-----------------------|
+| **Input Formats**   | **CSV or Parquet**    |
+| Minimum Records     | 50,000                |
+| Data Age Limit      | Generated in 2022 or later |
+
+---
+
+If you have your data in **CSV** or **Parquet** format and it meets the other eligibility rules, you're good to go with ORION-SCAN! 🚀
+
+Let me know if you need more details about other requirements or services!
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['CSV', 'Parquet']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.699)
+  - tmper5uw8mj.pdf (0.682)
+  - tmper5uw8mj.pdf (0.671)
+
+================================================================================
+TEST #2: [PASS] ORION-SCAN
+================================================================================
+
+QUESTION:
+What is the minimum number of records required for ORION-SCAN?
+
+EXPECTED ANSWER:
+50,000 records
+
+ACTUAL ANSWER:
+Hello! Great question—let's find the exact answer for you 👇
+
+## 🗂️ Minimum Number of Records for ORION-SCAN
+
+**The minimum number of records required for ORION-SCAN is:**
+
+- **At least 50,000 records**
+
+### 📋 Supporting Details from Context
+
+From the context (see CHUNK 5 and CHUNK 10):
+
+> **Eligibility Rules:**  
+> - Dataset must contain **at least 50,000 records**.  
+> - Input format must be CSV or Parquet.  
+> - Datasets generated before 2022 are rejected automatically.
+
+---
+
+**Summary:**  
+To use ORION-SCAN, your dataset must have a minimum of **50,000 records**.
+
+Let me know if you need more details or have other questions! 🚀
+
+EVALUATION:
+  Score: 50%
+  Found keywords: ['50,000']
+  Missing keywords: ['50000']
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.706)
+  - tmper5uw8mj.pdf (0.679)
+  - tmper5uw8mj.pdf (0.678)
+
+================================================================================
+TEST #3: [PASS] ORION-SCAN
+================================================================================
+
+QUESTION:
+Can ORION-SCAN run at any time of day?
+
+EXPECTED ANSWER:
+No, only between 01:00 and 05:00 UTC
+
+ACTUAL ANSWER:
+Hello! Great question about ORION-SCAN's operational timing. Let's look at the details 👇
+
+## ⏰ ORION-SCAN Execution Window
+
+**ORION-SCAN** cannot run at any time of day. It has a specific operational window.
+
+### **Execution Details from Context**
+- **Runs only between 01:00 and 05:00 UTC**
+- **Average processing time:** 18 to 26 minutes
+- **Can be queued but not parallelized per client**
+
+### **What This Means**
+- You can only submit and expect ORION-SCAN jobs to run **during the 4-hour window from 01:00 to 05:00 UTC**.
+- Requests outside this window will not be processed.
+
+---
+
+**Summary:**  
+**ORION-SCAN does NOT run at any time of day—it is restricted to 01:00–05:00 UTC.**
+
+Let me know if you need more info about ORION-SCAN or any other service! 🚀
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['01:00', '05:00', 'UTC', 'only between']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.697)
+  - tmper5uw8mj.pdf (0.690)
+  - tmper5uw8mj.pdf (0.676)
+
+================================================================================
+TEST #4: [PASS] ORION-SCAN
+================================================================================
+
+QUESTION:
+What is the average processing time for ORION-SCAN?
+
+EXPECTED ANSWER:
+18 to 26 minutes
+
+ACTUAL ANSWER:
+Hello! Great question about ORION-SCAN’s processing time. Let’s break it down 👇
+
+## ⏱️ ORION-SCAN Average Processing Time
+
+**The average processing time for ORION-SCAN is:**
+
+- **18 to 26 minutes**
+
+### Supporting Details from Context
+
+From the official documentation (see CHUNK 8 and CHUNK 10):
+
+> **Service 1: ORION-SCAN**  
+> Execution Details:  
+> - **Average processing time is 18 to 26 minutes.**  
+> - Runs only between 01:00 and 05:00 UTC.  
+> - Can be queued but not parallelized per client.
+
+### Quick Facts
+
+- **Time window:** Only runs between **01:00 and 05:00 UTC**
+- **Queuing:** Requests can be queued, but **not parallelized per client**
+- **Output:** Generates a single JSON report with anomaly scores and structural warnings
+
+---
+
+If you have more questions about ORION-SCAN or need info on other services, just ask! 🚀
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['18', '26', 'minutes']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.706)
+  - tmper5uw8mj.pdf (0.706)
+  - tmper5uw8mj.pdf (0.692)
+
+================================================================================
+TEST #5: [PASS] LUMEN-TRACE
+================================================================================
+
+QUESTION:
+What output formats does LUMEN-TRACE produce?
+
+EXPECTED ANSWER:
+SVG and JSON
+
+ACTUAL ANSWER:
+Hello! Great question about LUMEN-TRACE's output formats. Let's break it down clearly for you 👇
+
+## 📝 LUMEN-TRACE Output Formats
+
+**LUMEN-TRACE** produces the following output formats:
+
+- **SVG (visual)**: A visual representation of the linked timeline graph.
+- **JSON (machine-readable)**: A structured, machine-readable version of the linked timeline graph.
+
+### Supporting Details from Context
+- "Output: Produces a linked timeline graph."
+- "Outputs both SVG (visual) and JSON (machine-readable)."
+- "Fails silently if correlation confidence is below 0.55." (Just for awareness, not a format)
+
+## ✅ Summary Checklist
+
+- [x] **SVG (visual)**
+- [x] **JSON (machine-readable)**
+
+If you need more details about the structure or contents of these outputs, just let me know! 👍
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['SVG', 'JSON']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.749)
+  - tmper5uw8mj.pdf (0.710)
+  - tmper5uw8mj.pdf (0.673)
+
+================================================================================
+TEST #6: [PASS] LUMEN-TRACE
+================================================================================
+
+QUESTION:
+Under what condition does LUMEN-TRACE fail silently?
+
+EXPECTED ANSWER:
+Correlation confidence below 0.55
+
+ACTUAL ANSWER:
+Hello! Great question about LUMEN-TRACE. Let’s dive into the details 👇
+
+---
+
+## 🕵️‍♂️ When Does LUMEN-TRACE Fail Silently?
+
+**LUMEN-TRACE** fails silently **if the correlation confidence is below 0.55**.
+
+### Supporting Details from Context
+
+- **Source:** See CHUNK 2 and CHUNK 6
+- **Exact wording:**  
+  > "Fails silently if correlation confidence is below 0.55."
+
+### What Does This Mean?
+
+- If LUMEN-TRACE attempts to reconstruct traceability across event logs but the **correlation confidence** (its internal measure of how well it can link events) is **less than 0.55**, it will **not produce an error or explicit failure message**—it simply does not output results.
+
+---
+
+## ✅ Key Takeaway
+
+- **Condition for silent failure:**  
+  **Correlation confidence < 0.55**
+
+---
+
+Let me know if you need more details about LUMEN-TRACE or any other service! 🚦
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['0.55', 'correlation', 'confidence']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.736)
+  - tmper5uw8mj.pdf (0.704)
+  - tmper5uw8mj.pdf (0.687)
+
+================================================================================
+TEST #7: [PASS] LUMEN-TRACE
+================================================================================
+
+QUESTION:
+If correlation confidence is 0.54, what will LUMEN-TRACE return?
+
+EXPECTED ANSWER:
+Nothing - it fails silently
+
+ACTUAL ANSWER:
+Hello! Great question about LUMEN-TRACE and correlation confidence. Let’s break it down for you 👇
+
+## 🧩 What Happens if Correlation Confidence is 0.54 in LUMEN-TRACE?
+
+**Short Answer:**  
+If the correlation confidence is **0.54**, **LUMEN-TRACE will fail silently and produce no output**.
+
+---
+
+### 📋 Supporting Details from Context
+
+- **From multiple chunks (especially CHUNK 1 & 4):**
+  - "Fails silently if correlation confidence is below 0.55."
+- **Your scenario:**  
+  - Correlation confidence = **0.54** (which is **below 0.55**)
+
+### 🚦 What Does "Fails Silently" Mean?
+- **No output is generated** (neither SVG nor JSON)
+- **No error message or explicit failure notice** is returned
+- The service simply does not produce any result
+
+---
+
+## ✅ Summary
+
+- **LUMEN-TRACE will not return any output if correlation confidence is 0.54.**
+- The process fails silently, so you won’t receive a result or an error.
+
+---
+
+If you need tips on improving correlation confidence or have more questions about LUMEN-TRACE, just ask! 😊
+
+EVALUATION:
+  Score: 75%
+  Found keywords: ['fail', 'silent', 'no output']
+  Missing keywords: ['nothing']
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.727)
+  - tmper5uw8mj.pdf (0.723)
+  - tmper5uw8mj.pdf (0.684)
+
+================================================================================
+TEST #8: [PASS] ATLAS-FUSE
+================================================================================
+
+QUESTION:
+What happens if ATLAS-FUSE receives more than 12 input sources?
+
+EXPECTED ANSWER:
+Request is rejected - maximum is 12 sources
+
+ACTUAL ANSWER:
+Hello! Great question about ATLAS-FUSE and its input source limits. Let’s break it down 👇
+
+## 🚦 What Happens if ATLAS-FUSE Receives More Than 12 Input Sources?
+
+**ATLAS-FUSE** has a strict eligibility rule:
+
+- **Maximum of 12 input sources.**
+
+This rule is stated clearly in multiple context chunks:
+
+> **Eligibility Rules:**  
+> - Maximum of 12 input sources.  
+> - At least one source must define a primary key.  
+> - Null rate per field must be below 40%.  
+> (See CHUNKS 1, 3, and 5)
+
+### ❗️ Consequence of Exceeding the Limit
+
+If you submit a request to ATLAS-FUSE with **more than 12 input sources**, the request will **not be eligible** for processing. While the context does not specify the exact error message or failure mode, the use of "Eligibility Rules" means:
+
+- **The request will be rejected** if it exceeds 12 input sources.
+- No output or processing will occur for ineligible requests.
+
+## 📝 Summary
+
+- **ATLAS-FUSE will reject any request with more than 12 input sources.**
+- Only requests with 12 or fewer sources are accepted.
+
+---
+
+If you have more sources to merge, consider splitting them into batches of 12 or fewer before submitting to ATLAS-FUSE! Let me know if you need help with anything else 😊
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['reject', 'maximum', '12', 'not', 'exceed']
+  Missing keywords: []
+  Retrieval failure: True
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.718)
+  - tmper5uw8mj.pdf (0.714)
+  - tmper5uw8mj.pdf (0.689)
+
+================================================================================
+TEST #9: [PASS] ATLAS-FUSE
+================================================================================
+
+QUESTION:
+What is the null rate limit for ATLAS-FUSE fields?
+
+EXPECTED ANSWER:
+Below 40%
+
+ACTUAL ANSWER:
+Hello! Great question about ATLAS-FUSE. Let's find the exact null rate limit for its fields 👇
+
+## 🔎 ATLAS-FUSE Null Rate Limit
+
+**Eligibility Rules for ATLAS-FUSE** (from multiple context chunks):
+
+- **Null rate per field must be below 40%.**
+
+This means that for any field in your input data, **no more than 40% of the values can be null** in order to be accepted by ATLAS-FUSE.
+
+---
+
+### ✅ Key Details
+
+- **Service:** ATLAS-FUSE
+- **Null Rate Limit:** Below 40% per field
+
+If you have more questions about ATLAS-FUSE or need help with other eligibility rules, just ask! 🚀
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['40%', '40', 'below']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.710)
+  - tmper5uw8mj.pdf (0.702)
+  - tmper5uw8mj.pdf (0.674)
+
+================================================================================
+TEST #10: [PASS] VEGA-PREDICT
+================================================================================
+
+QUESTION:
+How long does VEGA-PREDICT take to execute?
+
+EXPECTED ANSWER:
+11 minutes
+
+ACTUAL ANSWER:
+Hello! Great question about VEGA-PREDICT's execution time. Let's dive into the details 👇
+
+## ⏱️ VEGA-PREDICT Execution Time
+
+**VEGA-PREDICT** is a deterministic forecasting service. According to the context:
+
+- **Execution time is consistently 11 minutes.**
+- There is no variability: every run takes exactly this amount of time.
+- The service uses no randomness or learning components, so results are always reproducible.
+
+### 📋 Supporting Details from Context
+
+From the "Execution Details" section for VEGA-PREDICT:
+> Execution time is consistently 11 minutes.
+
+You can find this information in CHUNKS 1, 2, and 3.
+
+---
+
+**Summary:**  
+**VEGA-PREDICT always takes 11 minutes to execute.**
+
+Let me know if you need more details about VEGA-PREDICT or any other service! 🚀
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['11', 'minutes']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.731)
+  - tmper5uw8mj.pdf (0.727)
+  - tmper5uw8mj.pdf (0.709)
+
+================================================================================
+TEST #11: [PASS] VEGA-PREDICT
+================================================================================
+
+QUESTION:
+Does VEGA-PREDICT use probabilistic models internally?
+
+EXPECTED ANSWER:
+No - uses fixed rule sets, deterministic
+
+ACTUAL ANSWER:
+Hello! Great question about VEGA-PREDICT and its internal modeling approach. Let’s break it down 👇
+
+## 🧮 Does VEGA-PREDICT Use Probabilistic Models Internally?
+
+**No, VEGA-PREDICT does NOT use probabilistic models internally.**
+
+### 🔍 Details from the Context
+
+- **Deterministic Forecasting:**  
+  VEGA-PREDICT is described as a **deterministic forecasting service using fixed rule sets**.
+- **No Randomness or Learning:**  
+  - "Uses no randomness or learning components."
+  - "Results are reproducible byte-for-byte."
+- **Output Format:**  
+  - "Includes confidence bands but no probability distributions."
+- **Reproducibility:**  
+  - "Results are reproducible byte-for-byte," which is not typical for probabilistic or stochastic models.
+
+### 🚫 What This Means
+
+- **No probabilistic models** (such as Bayesian, Monte Carlo, or statistical learning algorithms) are used.
+- **No randomization or machine learning** is involved in the forecast generation.
+- **Confidence bands** are provided, but these do not equate to full probability distributions.
+
+---
+
+## ✅ Summary
+
+**VEGA-PREDICT is fully deterministic and does not use probabilistic models internally.** All results are fixed and reproducible given the same input.
+
+If you have more questions about VEGA-PREDICT or any other service, feel free to ask! 😊
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['no', 'deterministic', 'fixed rule']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.704)
+  - tmper5uw8mj.pdf (0.704)
+  - tmper5uw8mj.pdf (0.681)
+
+================================================================================
+TEST #12: [PASS] VEGA-PREDICT
+================================================================================
+
+QUESTION:
+How many months of historical data does VEGA-PREDICT require?
+
+EXPECTED ANSWER:
+Exactly 24 months
+
+ACTUAL ANSWER:
+Hello! Great question—let's find the exact answer for you. 👇
+
+## 🗂️ VEGA-PREDICT: Historical Data Requirement
+
+**VEGA-PREDICT** is a deterministic forecasting service. According to the context:
+
+### **Eligibility Rules for VEGA-PREDICT**
+- **Requires exactly 24 months of historical data**
+- **Data frequency must be daily**
+- **Missing days invalidate the request**
+
+> **Direct Quote:**  
+> "Requires exactly 24 months of historical data. Data frequency must be daily. Missing days invalidate the request."  
+> *(See CHUNK 1 and CHUNK 2)*
+
+---
+
+## ✅ Summary
+
+- **VEGA-PREDICT requires exactly 24 months of historical data (with daily frequency and no missing days).**
+
+Let me know if you need more details about VEGA-PREDICT or any other service! 🚀
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['24', 'months']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.713)
+  - tmper5uw8mj.pdf (0.713)
+  - tmper5uw8mj.pdf (0.664)
+
+================================================================================
+TEST #13: [PASS] NOX-VERIFY
+================================================================================
+
+QUESTION:
+What does NOX-VERIFY return as its final status?
+
+EXPECTED ANSWER:
+verification_status: PASS or FAIL
+
+ACTUAL ANSWER:
+Hello! Great question about NOX-VERIFY's output. Let’s break it down for you 👇
+
+## 📝 NOX-VERIFY: Final Status Output
+
+**NOX-VERIFY** returns the following as its final status:
+
+- **verification_status**: This will be either **PASS** or **FAIL**.
+
+### Supporting Details from Context
+
+- **Output:**  
+  - Returns **verification_status (PASS or FAIL)**
+  - Includes **checksum comparison details**
+  - Does **not regenerate original outputs**
+
+> _Source: See CHUNK 1 and CHUNK 3 for explicit output details._
+
+---
+
+**In summary:**  
+NOX-VERIFY’s final status is always a **verification_status** field, which will be either **PASS** or **FAIL**.
+
+Let me know if you need more details about how the verification works or what the status means! 👍
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['PASS', 'FAIL', 'verification_status']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.760)
+  - tmper5uw8mj.pdf (0.720)
+  - tmper5uw8mj.pdf (0.719)
+
+================================================================================
+TEST #14: [PASS] NOX-VERIFY
+================================================================================
+
+QUESTION:
+Can NOX-VERIFY regenerate original outputs?
+
+EXPECTED ANSWER:
+No, it does not regenerate outputs
+
+ACTUAL ANSWER:
+Hello! Great question—let’s look at what the documentation says about NOX-VERIFY. 👇
+
+## 🔍 Can NOX-VERIFY Regenerate Original Outputs?
+
+**No, NOX-VERIFY does NOT regenerate original outputs.**
+
+### Supporting Details from Context
+
+- **Output Section (multiple chunks, e.g., CHUNK 1 & 2):**
+  - “**Does not regenerate original outputs.**”
+  - Returns only:
+    - **verification_status** (PASS or FAIL)
+    - **Checksum comparison details**
+- **Purpose:**  
+  - NOX-VERIFY is designed for **integrity verification** of previously generated outputs, not for output regeneration or recreation.
+
+### Additional Notes
+
+- **Modified outputs are rejected.**
+- **Execution Details:**  
+  - Under 3 minutes, can run concurrently, does not access external systems.
+
+---
+
+**In summary:**  
+NOX-VERIFY is strictly for verifying the integrity of outputs from ORION-SCAN or ATLAS-FUSE and does not have the capability to regenerate or reproduce the original outputs.
+
+Let me know if you have more questions about NOX-VERIFY or any other service! 😊
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['no', 'not', 'does not regenerate']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.764)
+  - tmper5uw8mj.pdf (0.746)
+  - tmper5uw8mj.pdf (0.727)
+
+================================================================================
+TEST #15: [PASS] NOX-VERIFY
+================================================================================
+
+QUESTION:
+Can NOX-VERIFY verify an ATLAS-FUSE output created 45 days ago?
+
+EXPECTED ANSWER:
+No - only within 30 days
+
+ACTUAL ANSWER:
+Hello! Great question—let’s dig into the details together 👇
+
+## 🕵️‍♂️ Can NOX-VERIFY Verify an ATLAS-FUSE Output Created 45 Days Ago?
+
+### **Short Answer**
+**No, NOX-VERIFY cannot verify an ATLAS-FUSE output that was created 45 days ago.**
+
+### **Supporting Details from Context**
+- **Eligibility Rule (quoted from multiple chunks):**
+  - “ATLAS-FUSE outputs can be verified by NOX-VERIFY only within 30 days of creation.”  
+    - (See CHUNK 1, CHUNK 2, and CHUNK 3)
+
+- **Your scenario:**  
+  - The ATLAS-FUSE output is **45 days old**, which **exceeds the 30-day limit**.
+
+### **Key Constraint**
+- **Time window for verification:**  
+  - **ATLAS-FUSE outputs must be verified by NOX-VERIFY within 30 days of creation.**
+  - Outputs older than 30 days are **not eligible** for verification.
+
+---
+
+## ✅ Summary Checklist
+
+- [x] ATLAS-FUSE output is 45 days old
+- [x] NOX-VERIFY only accepts outputs up to 30 days old
+- [ ] Verification possible
+
+**Result:** ❌ Verification is NOT possible for a 45-day-old ATLAS-FUSE output.
+
+---
+
+If you have another output or need help with a different service, just let me know! 😊
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['no', '30 days', 'within']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.815)
+  - tmper5uw8mj.pdf (0.772)
+  - tmper5uw8mj.pdf (0.750)
+
+================================================================================
+TEST #16: [PASS] NOX-VERIFY
+================================================================================
+
+QUESTION:
+Can NOX-VERIFY validate the output of VEGA-PREDICT?
+
+EXPECTED ANSWER:
+No - VEGA-PREDICT outputs are incompatible
+
+ACTUAL ANSWER:
+Hello! Great question—let's clarify the relationship between NOX-VERIFY and VEGA-PREDICT. 👇
+
+## ❌ Can NOX-VERIFY Validate the Output of VEGA-PREDICT?
+
+**No, NOX-VERIFY cannot validate the output of VEGA-PREDICT.**
+
+### Supporting Details from Context
+
+- **Explicit Incompatibility:**  
+  - From multiple chunks (see CHUNK 1 and CHUNK 2):  
+    > "Outputs from VEGA-PREDICT are explicitly incompatible with NOX-VERIFY."
+- **Eligibility Rules for NOX-VERIFY:**  
+  - Input must be generated by **ORION-SCAN** or **ATLAS-FUSE** only.
+  - VEGA-PREDICT is not listed as an eligible source.
+- **Cross-Service Constraints:**  
+  - Any attempt to use VEGA-PREDICT outputs with NOX-VERIFY will be rejected.
+
+### Summary Table
+
+| Service         | Can Be Verified by NOX-VERIFY? |
+|-----------------|:------------------------------:|
+| ORION-SCAN      | ✅ Yes                         |
+| ATLAS-FUSE      | ✅ Yes (within 30 days)        |
+| VEGA-PREDICT    | ❌ No (explicitly incompatible)|
+
+---
+
+**In short:**  
+NOX-VERIFY is not designed to, and will not, validate outputs from VEGA-PREDICT.
+
+Let me know if you need help with any other service relationships or constraints! 🚦
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['no', 'incompatible', 'cannot']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.766)
+  - tmper5uw8mj.pdf (0.735)
+  - tmper5uw8mj.pdf (0.723)
+
+================================================================================
+TEST #17: [PASS] Cross-Service
+================================================================================
+
+QUESTION:
+What is the correct execution order if all services are required?
+
+EXPECTED ANSWER:
+ORION-SCAN → LUMEN-TRACE → ATLAS-FUSE → VEGA-PREDICT → NOX-VERIFY
+
+ACTUAL ANSWER:
+Hello! Great question—let’s clarify the correct execution order when all services are required. 👇
+
+---
+
+## ✅ Correct Execution Order for All Services
+
+When a workflow requires **all services**, they must be executed in the following order:
+
+1. **ORION-SCAN**
+2. **LUMEN-TRACE**
+3. **ATLAS-FUSE**
+4. **VEGA-PREDICT**
+5. **NOX-VERIFY**
+
+---
+
+### 📋 Supporting Details from Context
+
+- This exact order is specified in multiple chunks (see CHUNK 1 and CHUNK 3):
+
+    > "If multiple services are requested in a single workflow, they must be executed in the following order if applicable:  
+    **ORION-SCAN → LUMEN-TRACE → ATLAS-FUSE → VEGA-PREDICT → NOX-VERIFY.**  
+    Skipping a required service invalidates downstream guarantees but does not always cause a hard failure."
+
+- **Skipping any required service** may invalidate downstream guarantees, so following the order is important for workflow integrity.
+
+---
+
+## ⭐️ Summary
+
+**Execute the services in this order:**  
+**ORION-SCAN → LUMEN-TRACE → ATLAS-FUSE → VEGA-PREDICT → NOX-VERIFY**
+
+Let me know if you need details about each service or their requirements! 🚀
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['ORION-SCAN', 'LUMEN-TRACE', 'ATLAS-FUSE', 'VEGA-PREDICT', 'NOX-VERIFY']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.713)
+  - tmper5uw8mj.pdf (0.691)
+  - tmper5uw8mj.pdf (0.685)
+
+================================================================================
+TEST #18: [PASS] Cross-Service
+================================================================================
+
+QUESTION:
+Are all services allowed to run in parallel?
+
+EXPECTED ANSWER:
+No - ORION-SCAN cannot be parallelized per client
+
+ACTUAL ANSWER:
+Hello! Great question about service parallelism. Let’s break it down based on the provided context 👇
+
+---
+
+## 🚦 Are All Services Allowed to Run in Parallel?
+
+**No, not all services are allowed to run in parallel.** Here’s what the context reveals for each service:
+
+---
+
+### 1. **ORION-SCAN**
+- **Execution Details:**  
+  - "Runs only between 01:00 and 05:00 UTC."
+  - **"Can be queued but not parallelized per client."**  
+  - **Conclusion:** Cannot be run in parallel per client.
+
+---
+
+### 2. **LUMEN-TRACE**
+- **Execution Details:**  
+  - No explicit mention of parallelism constraints.
+  - "May run at any time of day."
+  - **Conclusion:** No restriction specified; parallel execution appears possible.
+
+---
+
+### 3. **ATLAS-FUSE**
+- **Execution Details:**  
+  - "Runs in isolated containers per request."
+  - **Conclusion:** Implies support for parallel execution (isolated containers per request).
+
+---
+
+### 4. **VEGA-PREDICT**
+- **Execution Details:**  
+  - No explicit mention of parallelism constraints.
+  - "Execution time is consistently 11 minutes."
+  - **Conclusion:** No restriction specified; parallel execution appears possible.
+
+---
+
+### 5. **NOX-VERIFY**
+- **Execution Details:**  
+  - **"Can be run concurrently without limits."**
+  - **Conclusion:** Explicitly allowed to run in parallel.
+
+---
+
+## 🔄 Cross-Service & Workflow Constraints
+
+- **Workflow Order:**  
+  - "If multiple services are requested in a single workflow, they must be executed in the following order if applicable:  
+    ORION-SCAN → LUMEN-TRACE → ATLAS-FUSE → VEGA-PREDICT → NOX-VERIFY."
+  - **Conclusion:** When chaining services, order must be respected, which may limit parallelism in workflows.
+
+---
+
+## ✅ **Summary Table**
+
+| Service        | Parallel Execution Allowed?            |
+|----------------|---------------------------------------|
+| ORION-SCAN     | ❌ No (not parallelized per client)    |
+| LUMEN-TRACE    | ✅ Not restricted                      |
+| ATLAS-FUSE     | ✅ Supported (isolated containers)     |
+| VEGA-PREDICT   | ✅ Not restricted                      |
+| NOX-VERIFY     | ✅ Explicitly allowed                  |
+
+---
+
+## ⭐️ Final Takeaway
+
+- **ORION-SCAN** is the only service that cannot be run in parallel per client.
+- **NOX-VERIFY** is explicitly allowed to run concurrently without limits.
+- **ATLAS-FUSE** and others have no stated restrictions and/or support parallelism.
+- **Workflow order** must be respected when combining services in a single process.
+
+---
+
+Let me know if you need details on a specific service or workflow! 😊
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['ORION-SCAN', 'not parallelized', 'NOX-VERIFY', 'concurrent']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.692)
+  - tmper5uw8mj.pdf (0.689)
+  - tmper5uw8mj.pdf (0.687)
+
+================================================================================
+TEST #19: [PASS] Cross-Service
+================================================================================
+
+QUESTION:
+What happens if you skip a required service in the workflow?
+
+EXPECTED ANSWER:
+Invalidates downstream guarantees
+
+ACTUAL ANSWER:
+Hello! Great question—let’s clarify what happens if you skip a required service in the workflow. 👇
+
+---
+
+## 🚦 What Happens If You Skip a Required Service?
+
+**If you skip a required service in the workflow:**
+
+- **Downstream guarantees are invalidated.**
+    - This means that any assurances or expected behaviors provided by later services in the workflow can no longer be trusted.
+- **It does NOT always cause a hard failure.**
+    - The workflow might still continue running, but you lose the guarantees about data integrity, compatibility, or correctness that the full workflow provides.
+
+### 📋 Supporting Details from Context
+
+From the operational notes (see CHUNKS 1 & 2):
+
+> "If multiple services are requested in a single workflow, they must be executed in the following order if applicable:  
+> **ORION-SCAN → LUMEN-TRACE → ATLAS-FUSE → VEGA-PREDICT → NOX-VERIFY.**  
+> Skipping a required service invalidates downstream guarantees but does not always cause a hard failure."
+
+---
+
+## 📝 Summary
+
+- **Skipping a required service:**  
+  - **Invalidates downstream guarantees**
+  - **Does not always cause a hard failure**
+
+If you want reliable, guaranteed results, be sure to include all required services in the prescribed order!
+
+---
+
+Let me know if you’d like more details on workflow requirements or specific service rules! 😊
+
+EVALUATION:
+  Score: 100%
+  Found keywords: ['invalidates', 'downstream', 'guarantees']
+  Missing keywords: []
+  Retrieval failure: False
+
+SOURCES:
+  - tmper5uw8mj.pdf (0.712)
+  - tmper5uw8mj.pdf (0.702)
+  - tmper5uw8mj.pdf (0.692)
+

@@ -434,15 +434,12 @@ class WhatsAppMessageSender:
     ) -> Dict[str, Any]:
         """
         Mark a message as read via WhatsApp Cloud API.
-        
-        Note: WhatsApp Cloud API doesn't support typing indicators like regular chat apps.
-        However, marking messages as read immediately shows activity. This function attempts
-        to mark incoming messages as read, though the API primarily supports marking our
-        sent messages as read by users.
-        
+
+        This shows the user that their message has been read (blue checkmarks).
+
         Args:
             message_id: WhatsApp message ID to mark as read
-        
+
         Returns:
             Dictionary with success and error fields
         """
@@ -453,50 +450,123 @@ class WhatsAppMessageSender:
                 "success": False,
                 "error": error_msg
             }
-        
-        # Note: WhatsApp Cloud API doesn't have a direct endpoint to mark incoming messages as read
-        # The read receipts are handled automatically. This is a placeholder for future API support.
-        # For now, we'll just log that we're processing the message.
-        logger.debug(f"Processing message {message_id} (WhatsApp doesn't support typing indicators)")
-        
-        # Attempt to use the messages endpoint (may not work for incoming messages)
-        # This is kept for potential future API support
+
         url = f"{self.api_base_url}/{self.phone_number_id}/messages"
-        
+
         payload = {
             "messaging_product": "whatsapp",
             "status": "read",
             "message_id": message_id
         }
-        
+
         headers = {
             "Authorization": f"Bearer {self.access_token}",
             "Content-Type": "application/json"
         }
-        
+
         try:
             response = requests.post(url, json=payload, headers=headers, timeout=5)
-            
+
             if response.status_code == 200:
-                logger.debug(f"Message {message_id} processing acknowledged")
+                logger.debug(f"Message {message_id} marked as read")
                 return {
                     "success": True,
                     "error": None
                 }
             else:
-                # This is expected - WhatsApp API doesn't support marking incoming messages as read
-                # We still return success since the message is being processed
-                logger.debug(f"Note: WhatsApp API doesn't support marking incoming messages as read (status: {response.status_code})")
+                logger.debug(f"Could not mark message as read (status: {response.status_code})")
                 return {
-                    "success": True,  # Still return success since we're processing
+                    "success": True,
                     "error": None
                 }
-                
+
         except Exception as e:
-            # Don't fail on this - it's not critical
-            logger.debug(f"Note: Could not mark message as read (expected): {str(e)}")
+            logger.debug(f"Could not mark message as read: {str(e)}")
             return {
-                "success": True,  # Still return success since we're processing
+                "success": True,
                 "error": None
             }
+
+    def send_typing_indicator(
+        self,
+        to: str,
+        message_id: str = None
+    ) -> Dict[str, Any]:
+        """
+        Send a native typing indicator to show "typing..." in the user's chat.
+
+        WhatsApp Cloud API supports native typing indicators that show "typing..."
+        at the bottom of the chat. The indicator lasts up to 25 seconds or until
+        a message is sent, whichever comes first.
+
+        Args:
+            to: Recipient phone number
+            message_id: The message ID we're responding to (required)
+
+        Returns:
+            Dictionary with success and error fields
+        """
+        if not self.phone_number_id or not self.access_token:
+            return {"success": False, "error": "WhatsApp credentials not configured"}
+
+        if not message_id:
+            logger.debug("No message_id provided for typing indicator")
+            return {"success": False, "error": "No message_id provided"}
+
+        phone_number = to.replace("+", "").replace(" ", "").replace("-", "")
+        url = f"{self.api_base_url}/{self.phone_number_id}/messages"
+
+        # Use native WhatsApp typing indicator
+        payload = {
+            "messaging_product": "whatsapp",
+            "recipient_type": "individual",
+            "to": phone_number,
+            "typing_indicator": {
+                "type": "text"
+            },
+            "context": {
+                "message_id": message_id
+            }
+        }
+
+        headers = {
+            "Authorization": f"Bearer {self.access_token}",
+            "Content-Type": "application/json"
+        }
+
+        try:
+            response = requests.post(url, json=payload, headers=headers, timeout=10)
+
+            if response.status_code == 200:
+                logger.info(f"Typing indicator sent to {phone_number}")
+                return {"success": True, "error": None}
+            else:
+                logger.debug(f"Could not send typing indicator: {response.status_code} - {response.text}")
+                return {"success": False, "error": f"API returned {response.status_code}"}
+
+        except Exception as e:
+            logger.debug(f"Could not send typing indicator: {str(e)}")
+            return {"success": False, "error": str(e)}
+
+    def remove_typing_indicator(
+        self,
+        to: str,
+        message_id: str
+    ) -> Dict[str, Any]:
+        """
+        Remove typing indicator - not needed with native WhatsApp typing.
+
+        The native typing indicator automatically disappears when a message is sent,
+        so this method is a no-op but kept for API compatibility.
+
+        Args:
+            to: Recipient phone number
+            message_id: The message ID
+
+        Returns:
+            Dictionary with success (always True since nothing to do)
+        """
+        # Native typing indicator auto-clears when message is sent
+        # No action needed
+        return {"success": True, "error": None}
 

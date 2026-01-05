@@ -22,6 +22,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { ApiStatus } from "@/types";
 import { useIsAdmin } from "@/contexts/AuthContext";
 import { useConversation } from "@/contexts/ConversationContext";
+import { API_CONFIG } from "@/config/api";
 
 interface SidebarProps {
   isOpen?: boolean;
@@ -46,6 +47,23 @@ export function Sidebar({
   const router = useRouter();
   const isAdmin = useIsAdmin();
   const { createNewConversation, clearCurrentConversation } = useConversation();
+  const [whatsappMode, setWhatsappMode] = React.useState<"direct" | "flow">("flow");
+
+  // Fetch WhatsApp mode on mount
+  React.useEffect(() => {
+    const fetchWhatsappConfig = async () => {
+      try {
+        const response = await fetch(`${API_CONFIG.BASE_URL}/api/whatsapp/config`);
+        if (response.ok) {
+          const data = await response.json();
+          setWhatsappMode(data.message_mode || "flow");
+        }
+      } catch (error) {
+        console.log("Could not fetch WhatsApp config, using default flow mode");
+      }
+    };
+    fetchWhatsappConfig();
+  }, []);
 
   // Base navigation items available to all users
   const baseNavItems: NavItem[] = [
@@ -64,6 +82,7 @@ export function Sidebar({
   ];
 
   // Admin-only navigation items
+  // WhatsApp Flow/Session pages are only shown when in "flow" mode
   const adminNavItems: NavItem[] = [
     {
       id: "users",
@@ -77,18 +96,23 @@ export function Sidebar({
       icon: FileText,
       href: "/admin/query-logs",
     },
-    {
-      id: "whatsapp-flows",
-      label: "WhatsApp Flows",
-      icon: MessageCircle,
-      href: "/admin/whatsapp/flows",
-    },
-    {
-      id: "whatsapp-sessions",
-      label: "WhatsApp Sessions",
-      icon: Activity,
-      href: "/admin/whatsapp/sessions",
-    },
+    // Only show WhatsApp management pages when in flow mode
+    ...(whatsappMode === "flow"
+      ? [
+          {
+            id: "whatsapp-flows",
+            label: "WhatsApp Flows",
+            icon: MessageCircle,
+            href: "/admin/whatsapp/flows",
+          },
+          {
+            id: "whatsapp-sessions",
+            label: "WhatsApp Sessions",
+            icon: Activity,
+            href: "/admin/whatsapp/sessions",
+          },
+        ]
+      : []),
     {
       id: "system-config",
       label: "System Config",
