@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusRAG API Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #answer {
+            margin-top: 10px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            min-height: 100px;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+        .success {
+            color: green;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>NexusRAG API Integration Example</h1>
+
+    <!-- Login Section -->
+    <div class="section">
+        <h2>1. Login</h2>
+        <input type="email" id="email" placeholder="Email" value="admin@example.com">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <div id="loginStatus"></div>
+    </div>
+
+    <!-- Query Section -->
+    <div class="section">
+        <h2>2. Ask a Question</h2>
+        <textarea id="question" placeholder="Enter your question here..." rows="3">What are the required documents for issuing a professional license?</textarea>
+        <button onclick="query()">Query (Non-Streaming)</button>
+        <button onclick="queryStream()">Query (Streaming)</button>
+        <div id="answer"></div>
+        <div id="queryStatus"></div>
+    </div>
+
+    <!-- Upload Section -->
+    <div class="section">
+        <h2>3. Upload Files</h2>
+        <input type="file" id="fileInput" multiple>
+        <button onclick="uploadFiles()">Upload Files</button>
+        <div id="uploadStatus"></div>
+    </div>
+
+    <script src="nexus-rag-client.js"></script>
+    <script>
+        // Initialize client
+        const client = new NexusRAGClient('http://localhost:5000');
+        let conversationId = null;
+
+        // Login function
+        async function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const statusDiv = document.getElementById('loginStatus');
+
+            try {
+                statusDiv.innerHTML = '<span style="color: blue;">Logging in...</span>';
+                await client.login(email, password);
+                statusDiv.innerHTML = '<span class="success">✓ Login successful!</span>';
+            } catch (error) {
+                statusDiv.innerHTML = `<span class="error">✗ Login failed: ${error.message}</span>`;
+            }
+        }
+
+        // Non-streaming query
+        async function query() {
+            const question = document.getElementById('question').value;
+            const answerDiv = document.getElementById('answer');
+            const statusDiv = document.getElementById('queryStatus');
+
+            if (!question.trim()) {
+                statusDiv.innerHTML = '<span class="error">Please enter a question</span>';
+                return;
+            }
+
+            try {
+                statusDiv.innerHTML = '<span style="color: blue;">Querying...</span>';
+                answerDiv.textContent = '';
+
+                const result = await client.query(question, conversationId);
+                
+                answerDiv.textContent = result.answer;
+                if (result.conversation_id) {
+                    conversationId = result.conversation_id;
+                    statusDiv.innerHTML = `<span class="success">✓ Answer received (Conversation: ${conversationId})</span>`;
+                } else {
+                    statusDiv.innerHTML = '<span class="success">✓ Answer received</span>';
+                }
+
+                // Show sources
+                if (result.sources && result.sources.length > 0) {
+                    const sourcesHtml = '<br><br><strong>Sources:</strong><ul>' +
+                        result.sources.map(s => `<li>${s.file} (similarity: ${s.similarity})</li>`).join('') +
+                        '</ul>';
+                    answerDiv.innerHTML += sourcesHtml;
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `<span class="error">✗ Query failed: ${error.message}</span>`;
+                answerDiv.textContent = '';
+            }
+        }
+
+        // Streaming query
+        async function queryStream() {
+            const question = document.getElementById('question').value;
+            const answerDiv = document.getElementById('answer');
+            const statusDiv = document.getElementById('queryStatus');
+
+            if (!question.trim()) {
+                statusDiv.innerHTML = '<span class="error">Please enter a question</span>';
+                return;
+            }
+
+            try {
+                statusDiv.innerHTML = '<span style="color: blue;">Streaming...</span>';
+                answerDiv.textContent = '';
+
+                await client.queryStream(question, conversationId, {
+                    onSearching: (message) => {
+                        statusDiv.innerHTML = `<span style="color: blue;">${message}</span>`;
+                    },
+                    onSources: (sources) => {
+                        const sourcesHtml = '<br><br><strong>Sources:</strong><ul>' +
+                            sources.map(s => `<li>${s.file} (similarity: ${s.similarity})</li>`).join('') +
+                            '</ul>';
+                        answerDiv.innerHTML += sourcesHtml;
+                    },
+                    onChunk: (chunk) => {
+                        answerDiv.textContent += chunk;
+                    },
+                    onComplete: (fullAnswer) => {
+                        statusDiv.innerHTML = '<span class="success">✓ Streaming complete</span>';
+                    },
+                    onConversationCreated: (id) => {
+                        conversationId = id;
+                        statusDiv.innerHTML = `<span class="success">✓ New conversation created: ${id}</span>`;
+                    },
+                    onError: (error) => {
+                        statusDiv.innerHTML = `<span class="error">✗ Error: ${error}</span>`;
+                    }
+                });
+            } catch (error) {
+                statusDiv.innerHTML = `<span class="error">✗ Stream failed: ${error.message}</span>`;
+                answerDiv.textContent = '';
+            }
+        }
+
+        // Upload files
+        async function uploadFiles() {
+            const fileInput = document.getElementById('fileInput');
+            const statusDiv = document.getElementById('uploadStatus');
+
+            if (!fileInput.files || fileInput.files.length === 0) {
+                statusDiv.innerHTML = '<span class="error">Please select files</span>';
+                return;
+            }
+
+            try {
+                statusDiv.innerHTML = '<span style="color: blue;">Uploading...</span>';
+                const result = await client.uploadFiles(fileInput.files);
+                statusDiv.innerHTML = `<span class="success">✓ Uploaded ${result.total_files} file(s), created ${result.total_chunks} chunks</span>`;
+            } catch (error) {
+                statusDiv.innerHTML = `<span class="error">✗ Upload failed: ${error.message}</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
+

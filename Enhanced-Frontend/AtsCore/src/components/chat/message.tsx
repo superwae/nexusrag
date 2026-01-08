@@ -258,8 +258,12 @@ export function MessageComponent({
   return (
     <div
       className={cn(
-        "group flex items-start space-x-2 md:space-x-3 px-2 md:px-4 py-2.5 md:py-3 hover:bg-accent/50 transition-colors duration-150",
-        message.role === "assistant" ? "bg-muted/30" : ""
+        // Base message row layout
+        "group flex items-start space-x-2 md:space-x-3 px-2 md:px-4 py-2.5 md:py-3 transition-colors duration-150",
+        // Use a very subtle neutral hover state instead of a strong blue highlight
+        "hover:bg-slate-50 dark:hover:bg-slate-800/60",
+        // Remove solid background tint for assistant messages so content looks "normal"
+        message.role === "assistant" ? "" : ""
       )}
     >
       {/* Avatar */}

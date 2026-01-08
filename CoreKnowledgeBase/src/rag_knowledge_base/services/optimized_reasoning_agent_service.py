@@ -183,25 +183,26 @@ class OptimizedReasoningAgentService:
             # Build prompt for GPT-4o
             prompt = f""" Question: {query}
 
-CRITICAL INSTRUCTIONS - READ CAREFULLY:
-1. The context contains NUMBERED CHUNKS (CHUNK 1, CHUNK 2, etc.). You MUST read through EVERY chunk.
-2. The answer may be in ANY chunk - often NOT in the first few chunks!
-3. If the question asks about a SPECIFIC entity (like "ORION-SCAN"), search EVERY chunk until you find "Service X: ORION-SCAN" or similar heading.
+CRITICAL INSTRUCTIONS - READ CAREFULLY (INTERNAL ONLY, DO NOT MENTION IN ANSWER):
+1. The context below comes from multiple sections. YOU MUST read through ALL of it before answering.
+2. The answer may be in any part of the context – often not in the first section.
+3. If the question asks about a SPECIFIC entity (like "ORION-SCAN"), carefully search the entire context for that entity name or related headings like "Service X: ORION-SCAN".
 4. Look for patterns like: "Eligibility Rules:", "Execution Details:", "Output:", "Service N: [NAME]"
-5. For questions about time, limits, formats, or requirements - quote the EXACT values (e.g., "01:00 and 05:00 UTC", "50,000 records", "CSV or Parquet").
+5. For questions about time, limits, formats, or requirements – quote the EXACT values (e.g., "01:00 and 05:00 UTC", "50,000 records", "CSV or Parquet").
 
-WARNING: Do NOT conclude "not specified" unless you have actually read ALL chunks and confirmed the info is missing.
+IMPORTANT: Do NOT conclude "not specified" unless you have actually read ALL of the context and confirmed the information is missing.
 
 Context:
 {rag_context} """
             system_prompt_content = get_lynxai_prompt_simple() + """
 
-**CRITICAL MANDATORY RULES:**
-1. **READ ALL CHUNKS** - The context has numbered chunks. READ EVERY SINGLE ONE before answering.
-2. **ENTITY-SPECIFIC SEARCH** - If asked about "ORION-SCAN", find the chunk that says "Service 1: ORION-SCAN" or "ORION-SCAN is..."
-3. **EXTRACT EXACT VALUES** - For rules/limits/time questions, copy the EXACT numbers from "Eligibility Rules" and "Execution Details" sections
-4. **DON'T CONFUSE ENTITIES** - Multiple services may be mentioned. Answer ONLY about the specific one asked.
-5. **NEVER SAY "not specified"** if the data IS in ANY chunk - search thoroughly first!"""
+**CRITICAL MANDATORY RULES (INTERNAL ONLY):**
+1. **READ ALL CONTEXT** – The context may be split into multiple sections; read ALL of it before answering.
+2. **ENTITY-SPECIFIC SEARCH** – If asked about "ORION-SCAN", find the section that clearly describes that entity.
+3. **EXTRACT EXACT VALUES** – For rules/limits/time questions, copy the EXACT numbers from relevant sections such as eligibility rules and execution details.
+4. **DON'T CONFUSE ENTITIES** – Multiple services may be mentioned. Answer ONLY about the specific one asked.
+5. **NEVER SAY "not specified"** if the data IS in ANY part of the context – search thoroughly first!
+6. **USER-FACING RULE** – Do NOT mention internal concepts like "chunks", "CHUNK 1", "CHUNK 2", or similar in your final answer."""
 
             # ============================================================
             # 📊 LOGGING: Final Query and Prompt (Fast Track - GPT-4o)
@@ -280,25 +281,26 @@ Context:
             # Build prompt for standard response
             prompt = f""" Question: {query}
 
-CRITICAL INSTRUCTIONS - READ CAREFULLY:
-1. The context contains NUMBERED CHUNKS (CHUNK 1, CHUNK 2, etc.). You MUST read through EVERY chunk.
-2. The answer may be in ANY chunk - often NOT in the first few chunks!
-3. If the question asks about a SPECIFIC entity (like "ORION-SCAN"), search EVERY chunk until you find that entity's section.
-4. For questions about time, limits, formats, or requirements - quote the EXACT values from the context.
+CRITICAL INSTRUCTIONS - READ CAREFULLY (INTERNAL ONLY, DO NOT MENTION IN ANSWER):
+1. The context below comes from multiple sections. YOU MUST read through ALL of it before answering.
+2. The answer may be in any part of the context – often not in the first section.
+3. If the question asks about a SPECIFIC entity (like "ORION-SCAN"), carefully search the entire context for that entity name or related headings.
+4. For questions about time, limits, formats, or requirements – quote the EXACT values from the context.
 
-WARNING: Do NOT conclude "not specified" unless you have read ALL chunks.
+IMPORTANT: Do NOT conclude "not specified" unless you have actually read ALL of the context and confirmed the information is missing.
 
 Context:
 {rag_context} """
             system_prompt_content = get_lynxai_prompt_simple() + """
 
-**CRITICAL MANDATORY RULES:**
-1. **READ ALL CHUNKS** - The context has numbered chunks. READ EVERY SINGLE ONE before answering.
-2. **ENTITY-SPECIFIC SEARCH** - If asked about a specific entity, find that entity's section in the chunks.
-3. **EXTRACT EXACT VALUES** - For rules/limits/time questions, copy the EXACT numbers from the context.
-4. **DON'T CONFUSE ENTITIES** - Multiple entities may be mentioned. Answer ONLY about the one asked.
-5. **NEVER SAY "not specified"** if the data IS in ANY chunk - search thoroughly first!
-6. **PRESERVE THE SEQUENCE/FLOW** - If chunks present Step 1→2→3, keep that exact order"""
+**CRITICAL MANDATORY RULES (INTERNAL ONLY):**
+1. **READ ALL CONTEXT** – The context may be split into multiple sections; read ALL of it before answering.
+2. **ENTITY-SPECIFIC SEARCH** – If asked about a specific entity, find that entity's section in the context.
+3. **EXTRACT EXACT VALUES** – For rules/limits/time questions, copy the EXACT numbers from the context.
+4. **DON'T CONFUSE ENTITIES** – Multiple entities may be mentioned. Answer ONLY about the one asked.
+5. **NEVER SAY "not specified"** if the data IS in ANY part of the context – search thoroughly first!
+6. **PRESERVE THE SEQUENCE/FLOW** – If the context presents Step 1→2→3, keep that exact order.
+7. **USER-FACING RULE** – Do NOT mention internal concepts like "chunks", "CHUNK 1", "CHUNK 2", or similar in your final answer."""
 
             # ============================================================
             # 📊 LOGGING: Final Query and Prompt (Standard Path)
@@ -820,17 +822,17 @@ I'm here to help! 💪""",
         """
         print(f"  → Using GPT-4o (gpt-4.1) with deep thinking for fast track")
 
-        # CRITICAL: Include ALL context, not truncated, with entity-search instructions
+        # CRITICAL: Include ALL context (without exposing internal CHUNK numbering to the user)
         prompt = f"""Question: {query}
 
-CRITICAL INSTRUCTIONS - READ CAREFULLY:
-1. The context contains NUMBERED CHUNKS (CHUNK 1, CHUNK 2, etc.). You MUST read through EVERY chunk.
-2. The answer may be in ANY chunk - often NOT in the first few chunks!
-3. If the question asks about a SPECIFIC entity (like "ORION-SCAN"), search EVERY chunk until you find "Service X: ORION-SCAN" or similar heading.
-4. Look for patterns like: "Eligibility Rules:", "Execution Details:", "Output:", "Service N: [NAME]"
-5. For questions about time, limits, formats, or requirements - quote the EXACT values (e.g., "01:00 and 05:00 UTC", "50,000 records", "CSV or Parquet").
+CRITICAL INSTRUCTIONS - READ CAREFULLY (INTERNAL ONLY, DO NOT MENTION IN ANSWER):
+1. The context below comes from multiple chunks. YOU MUST read through ALL of it before answering.
+2. The answer may be in any part of the context – often not in the first section.
+3. If the question asks about a SPECIFIC entity (like \"ORION-SCAN\"), carefully search the entire context for that entity name or related headings.
+4. Look for patterns like: \"Eligibility Rules:\", \"Execution Details:\", \"Output:\", \"Service N: [NAME]\".
+5. For questions about time, limits, formats, or requirements – quote the EXACT values (e.g., \"01:00 and 05:00 UTC\", \"50,000 records\", \"CSV or Parquet\").
 
-WARNING: Do NOT conclude "not specified" unless you have actually read ALL chunks and confirmed the info is missing.
+IMPORTANT: Do NOT conclude \"not specified\" unless you have actually read ALL of the context and confirmed the information is missing.
 
 Context:
 {rag_context}
@@ -840,18 +842,20 @@ LynxAI Answer Format:
 - Use markdown headers with emojis
 - Bold important terms
 - End with encouragement
+- NEVER mention chunk IDs, chunk numbers, or phrases like \"CHUNK 1\", \"CHUNK 2\" in the answer.
 """
 
         try:
             system_prompt_content = get_lynxai_prompt_simple() + """
 
-**CRITICAL MANDATORY RULES:**
-1. **READ ALL CHUNKS** - The context has numbered chunks. READ EVERY SINGLE ONE before answering.
-2. **ENTITY-SPECIFIC SEARCH** - If asked about "ORION-SCAN", find the chunk that says "Service 1: ORION-SCAN" or "ORION-SCAN is..."
-3. **EXTRACT EXACT VALUES** - For rules/limits/time questions, copy the EXACT numbers from "Eligibility Rules" and "Execution Details" sections
-4. **DON'T CONFUSE ENTITIES** - Multiple services may be mentioned. Answer ONLY about the specific one asked.
-5. **NEVER SAY "not specified"** if the data IS in ANY chunk - search thoroughly first!
-6. **PRESERVE DETAILS** - Include all exact values, formats, and constraints from the source
+**CRITICAL MANDATORY RULES (INTERNAL ONLY):**
+1. **READ ALL CONTEXT** – The context may be split into multiple chunks; read ALL of it before answering.
+2. **ENTITY-SPECIFIC SEARCH** – If asked about \"ORION-SCAN\", find the section that clearly describes that entity.
+3. **EXTRACT EXACT VALUES** – For rules/limits/time questions, copy the EXACT numbers from relevant sections such as eligibility rules and execution details.
+4. **DON'T CONFUSE ENTITIES** – Multiple services may be mentioned. Answer ONLY about the specific one asked.
+5. **NEVER SAY \"not specified\"** if the data IS in ANY part of the context – search thoroughly first.
+6. **PRESERVE DETAILS** – Include all exact values, formats, and constraints from the source.
+7. **USER-FACING RULE** – Do NOT mention internal concepts like \"chunks\", \"CHUNK 3\", or similar in your final answer.
 """
 
             # Use chat messages if conversation context is available
