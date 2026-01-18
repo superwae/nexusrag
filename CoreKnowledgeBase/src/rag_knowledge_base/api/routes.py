@@ -985,3 +985,87 @@ def register_routes(app, rag_processor: RAGProcessor):
             return jsonify({
                 "error": f"Failed to generate PDF: {str(e)}"
             }), 500
+
+    # ============================================================
+    # PUBLIC WIDGET ENDPOINT - No Authentication Required
+    # ============================================================
+
+    # Handle CORS preflight for widget endpoint
+    @app.route('/widget/query', methods=['OPTIONS'])
+    def widget_query_options():
+        """Handle CORS preflight requests for widget endpoint"""
+        response = jsonify({'status': 'ok'})
+        response.headers['Access-Control-Allow-Origin'] = '*'
+        response.headers['Access-Control-Allow-Methods'] = 'POST, OPTIONS'
+        response.headers['Access-Control-Allow-Headers'] = 'Content-Type'
+        response.headers['Access-Control-Max-Age'] = '3600'
+        return response, 200
+
+    @app.route('/widget/query', methods=['POST'])
+    def handle_widget_query():
+        """
+        Handle RAG query requests from embedded widget (Public - No Auth)
+
+        This endpoint is designed for the embeddable chatbot widget.
+        No authentication or rate limiting required for public access.
+
+        Request body:
+        {
+            "question": "User's question",
+            "conversation_id": "optional-uuid"  // For multi-turn conversations
+        }
+        """
+        import time
+
+        start_time = time.time()
+        data = request.json
+        question = data.get('question')
+        conversation_id = data.get('conversation_id')
+
+        # Sanitize conversation_id
+        if conversation_id in ['undefined', 'null', '', None]:
+            conversation_id = None
+
+        ip_address = request.headers.get('X-Forwarded-For', request.remote_addr)
+
+        if not question:
+            return jsonify({"error": "No question provided"}), 400
+
+        # Limit question length for public endpoint
+        if len(question) > 1000:
+            return jsonify({"error": "Question too long. Maximum 1000 characters."}), 400
+
+        try:
+            # Use the same reasoning_agent that the normal site uses (it works!)
+            # Just collect the streamed response into a full answer
+            if reasoning_agent is None:
+                raise RuntimeError("RAG service is not available")
+
+            # Use reasoning agent's generate_response_stream (same as normal site)
+            # but collect all chunks into a single response
+            answer = ""
+            for chunk in reasoning_agent.generate_response_stream(question, conversation_context=None):
+                answer += chunk
+
+            # Calculate response time
+            time_total_ms = int((time.time() - start_time) * 1000)
+
+            # Get sources from the reasoning agent's last retrieval (simplified for widget)
+            # For now, return empty sources since we're using the full reasoning agent
+            sources = []
+
+            response = jsonify({
+                "question": question,
+                "answer": answer,
+                "sources": sources[:5],  # Limit sources for widget
+                "response_time_ms": time_total_ms
+            })
+            # Add CORS headers for widget
+            response.headers['Access-Control-Allow-Origin'] = '*'
+            return response
+
+        except Exception as e:
+            print(f"❌ Widget query error: {str(e)}")
+            error_response = jsonify({"error": "Sorry, I encountered an error. Please try again."})
+            error_response.headers['Access-Control-Allow-Origin'] = '*'
+            return error_response, 500

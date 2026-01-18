@@ -114,6 +114,12 @@ export function Sidebar({
         ]
       : []),
     {
+      id: "database",
+      label: "Database",
+      icon: Database,
+      href: "/database",
+    },
+    {
       id: "system-config",
       label: "System Config",
       icon: Settings,

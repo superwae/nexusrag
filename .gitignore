@@ -115,3 +115,12 @@ backups/
 
 nul
 NUL
+
+# Claude temp files
+tmpclaude-*
+
+# Qdrant data
+qdrant/
+
+# Data directory
+data/

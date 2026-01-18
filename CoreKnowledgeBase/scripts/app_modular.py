@@ -9,7 +9,7 @@ from pathlib import Path
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
-from flask import Flask
+from flask import Flask, send_from_directory
 from flask_cors import CORS
 
 from config.config import (
@@ -95,6 +95,14 @@ def create_app():
         print("⚠️  CORS: Allowing all origins (development mode)")
     else:
         print(f"✓ CORS: Restricted to {CORS_CONFIG['origins']}")
+
+    # Serve widget files from static folder
+    static_folder = str(Path(__file__).parent.parent / 'static')
+
+    @app.route('/widget/<path:filename>')
+    def serve_widget(filename):
+        """Serve widget files (JavaScript, CSS) for embedding"""
+        return send_from_directory(os.path.join(static_folder, 'widget'), filename)
     
     # Validate configuration
     print("\n🔍 Validating configuration...")

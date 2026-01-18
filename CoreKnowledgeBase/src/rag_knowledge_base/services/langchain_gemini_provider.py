@@ -161,7 +161,10 @@ class LangChainGeminiProvider(LLMProvider):
 
     def generate_stream(self, system_prompt: str, user_prompt: str,
                        temperature: float = 0.3, max_tokens: int = 800) -> Generator[str, None, None]:
-        """Generate a streaming response using LangChain with Gemini"""
+        """Generate a streaming response using LangChain with Gemini, with OpenAI fallback"""
+        gemini_error = None
+
+        # Try Gemini first
         try:
             if self.llm is not None:
                 # Use LangChain streaming
@@ -177,14 +180,50 @@ class LangChainGeminiProvider(LLMProvider):
                 for chunk in self.llm.stream(messages):
                     if chunk.content:
                         yield chunk.content
+                return  # Success - exit
             else:
                 # Fallback to non-streaming
                 response = self.generate_response(system_prompt, user_prompt, temperature, max_tokens)
                 yield response
+                return
 
         except Exception as e:
-            logger.error(f"Error in LangChain Gemini streaming: {e}", exc_info=True)
-            raise GeminiProviderError(f"Failed to stream response: {e}") from e
+            gemini_error = e
+            error_str = str(e)
+            # Check for quota exceeded, rate limit, expired key, or model not found errors
+            if "429" in error_str or "quota" in error_str.lower() or "rate" in error_str.lower() or "expired" in error_str.lower() or "INVALID" in error_str:
+                logger.warning(f"Gemini failed (quota/expired/rate limit), falling back to OpenAI: {error_str[:200]}")
+                print(f"\n⚠️  Gemini failed, falling back to OpenAI...")
+            else:
+                logger.warning(f"Gemini failed, falling back to OpenAI: {error_str[:200]}")
+                print(f"\n⚠️  Gemini error, falling back to OpenAI...")
+
+        # Try OpenAI fallback
+        if self.openai_client:
+            try:
+                print(f"✅ Using OpenAI GPT-4o as fallback for streaming")
+                # Convert to chat messages format for OpenAI
+                messages = [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt}
+                ]
+                for chunk in self._openai_chat_stream_fallback(messages, temperature, max_tokens):
+                    yield chunk
+                return
+            except Exception as openai_error:
+                logger.error(f"OpenAI fallback also failed: {openai_error}", exc_info=True)
+                raise GeminiProviderError(
+                    f"Both Gemini and OpenAI failed. Gemini: {gemini_error}, OpenAI: {openai_error}"
+                ) from openai_error
+        else:
+            # No OpenAI fallback available
+            logger.error(f"Gemini failed and OpenAI fallback not available: {gemini_error}", exc_info=True)
+            raise GeminiProviderError(f"Failed to stream response: {gemini_error}") from gemini_error
+
+    def generate_response_stream(self, system_prompt: str, user_prompt: str,
+                                 temperature: float = 0.3, max_tokens: int = 800) -> Generator[str, None, None]:
+        """Alias for generate_stream to match interface expected by OptimizedReasoningAgentService"""
+        return self.generate_stream(system_prompt, user_prompt, temperature, max_tokens)
 
     def _openai_chat_stream_fallback(self, messages: List[Dict[str, str]],
                                        temperature: float = 0.3, max_tokens: int = 800) -> Generator[str, None, None]:

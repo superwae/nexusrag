@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>شركة التقنية المتقدمة | Advanced Tech Company</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Cairo", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(
+          135deg,
+          #0f172a 0%,
+          #1e293b 50%,
+          #0f172a 100%
+        );
+        min-height: 100vh;
+        color: #e2e8f0;
+      }
+
+      /* Navigation */
+      nav {
+        background: rgba(15, 23, 42, 0.9);
+        backdrop-filter: blur(10px);
+        padding: 1rem 2rem;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #38bdf8, #22d3ee, #2dd4bf);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: #94a3b8;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #38bdf8;
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 8rem 2rem 4rem;
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, #fff, #38bdf8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero p {
+        font-size: 1.25rem;
+        color: #94a3b8;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 0.875rem 2rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+        color: white;
+        border: none;
+        box-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 30px rgba(14, 165, 233, 0.4);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: #38bdf8;
+        border: 2px solid rgba(56, 189, 248, 0.5);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(56, 189, 248, 0.1);
+        border-color: #38bdf8;
+      }
+
+      /* Features Section */
+      .features {
+        padding: 4rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 3rem;
+        color: #f1f5f9;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .feature-card {
+        background: rgba(30, 41, 59, 0.5);
+        border: 1px solid rgba(56, 189, 248, 0.1);
+        border-radius: 16px;
+        padding: 2rem;
+        transition: all 0.3s;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(56, 189, 248, 0.3);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(
+          135deg,
+          rgba(14, 165, 233, 0.2),
+          rgba(34, 211, 238, 0.2)
+        );
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+      }
+
+      .feature-card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.75rem;
+        color: #f1f5f9;
+      }
+
+      .feature-card p {
+        color: #94a3b8;
+        line-height: 1.6;
+      }
+
+      /* Services Section */
+      .services {
+        padding: 4rem 2rem;
+        background: rgba(15, 23, 42, 0.5);
+      }
+
+      .services-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .service-item {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        margin-bottom: 3rem;
+        padding: 2rem;
+        background: rgba(30, 41, 59, 0.3);
+        border-radius: 16px;
+        border: 1px solid rgba(56, 189, 248, 0.1);
+      }
+
+      .service-item:nth-child(even) {
+        flex-direction: row-reverse;
+      }
+
+      .service-image {
+        flex: 1;
+        aspect-ratio: 16/10;
+        background: linear-gradient(
+          135deg,
+          rgba(14, 165, 233, 0.3),
+          rgba(34, 211, 238, 0.1)
+        );
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+      }
+
+      .service-content {
+        flex: 1;
+      }
+
+      .service-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: #f1f5f9;
+      }
+
+      .service-content p {
+        color: #94a3b8;
+        line-height: 1.8;
+        margin-bottom: 1rem;
+      }
+
+      /* Contact Section */
+      .contact {
+        padding: 4rem 2rem;
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .contact-info {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: #94a3b8;
+      }
+
+      .contact-item span {
+        font-size: 1.5rem;
+      }
+
+      /* Footer */
+      footer {
+        background: rgba(15, 23, 42, 0.9);
+        padding: 2rem;
+        text-align: center;
+        border-top: 1px solid rgba(56, 189, 248, 0.1);
+      }
+
+      footer p {
+        color: #64748b;
+      }
+
+      /* Chat Prompt */
+      .chat-prompt {
+        position: fixed;
+        bottom: 90px;
+        right: 20px;
+        background: linear-gradient(135deg, #1e293b, #334155);
+        color: #f1f5f9;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-size: 14px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(56, 189, 248, 0.2);
+        animation: bounce 2s infinite;
+        z-index: 999998;
+      }
+
+      .chat-prompt::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        right: 25px;
+        width: 0;
+        height: 0;
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-top: 8px solid #334155;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .service-item,
+        .service-item:nth-child(even) {
+          flex-direction: column;
+        }
+
+        .contact-info {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .chat-prompt {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <div class="logo">TechAdvance</div>
+        <ul class="nav-links">
+          <li><a href="#features">المميزات</a></li>
+          <li><a href="#services">الخدمات</a></li>
+          <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>حلول تقنية متكاملة لأعمالك</h1>
+      <p>
+        نقدم أحدث التقنيات وأفضل الحلول البرمجية لتطوير أعمالك وتحقيق أهدافك.
+        فريقنا من الخبراء جاهز لمساعدتك في كل خطوة.
+      </p>
+      <div class="cta-buttons">
+        <a href="#contact" class="btn btn-primary">
+          ابدأ الآن
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a href="#services" class="btn btn-secondary">تعرف على خدماتنا</a>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+      <h2 class="section-title">لماذا تختارنا؟</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🚀</div>
+          <h3>سرعة في التنفيذ</h3>
+          <p>
+            نلتزم بالمواعيد المحددة ونضمن تسليم المشاريع في الوقت المناسب مع
+            أعلى معايير الجودة.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>أمان متكامل</h3>
+          <p>نستخدم أحدث تقنيات الحماية لضمان أمان بياناتك وخصوصية معلوماتك.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💡</div>
+          <h3>حلول مبتكرة</h3>
+          <p>نقدم حلولاً إبداعية ومخصصة تناسب احتياجات عملك الفريدة.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>ذكاء اصطناعي</h3>
+          <p>نوظف تقنيات الذكاء الاصطناعي لتحسين أداء أنظمتك وأتمتة عملياتك.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>تحليلات متقدمة</h3>
+          <p>نوفر لوحات تحكم ذكية وتقارير تفصيلية لمتابعة أداء أعمالك.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔧</div>
+          <h3>دعم فني متواصل</h3>
+          <p>فريق دعم متاح على مدار الساعة لمساعدتك في أي استفسار أو مشكلة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+      <div class="services-container">
+        <h2 class="section-title">خدماتنا</h2>
+
+        <div class="service-item">
+          <div class="service-image">💻</div>
+          <div class="service-content">
+            <h3>تطوير التطبيقات</h3>
+            <p>
+              نطور تطبيقات ويب وموبايل متكاملة باستخدام أحدث التقنيات. نضمن
+              تجربة مستخدم سلسة وأداء عالي.
+            </p>
+            <a href="#" class="btn btn-secondary">اعرف المزيد</a>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-image">☁️</div>
+          <div class="service-content">
+            <h3>الحوسبة السحابية</h3>
+            <p>
+              نقدم خدمات استضافة سحابية آمنة وموثوقة مع قابلية للتوسع حسب
+              احتياجات عملك.
+            </p>
+            <a href="#" class="btn btn-secondary">اعرف المزيد</a>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-image">🤖</div>
+          <div class="service-content">
+            <h3>حلول الذكاء الاصطناعي</h3>
+            <p>
+              نساعدك في تطبيق تقنيات الذكاء الاصطناعي لأتمتة العمليات وتحسين
+              اتخاذ القرارات.
+            </p>
+            <a href="#" class="btn btn-secondary">اعرف المزيد</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+      <h2 class="section-title">تواصل معنا</h2>
+      <p style="color: #94a3b8; margin-bottom: 1rem">
+        هل لديك استفسار؟ تواصل معنا أو استخدم المساعد الذكي في الزاوية للإجابة
+        على أسئلتك فوراً!
+      </p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <span>📧</span>
+          <p>info@techadvance.com</p>
+        </div>
+        <div class="contact-item">
+          <span>📞</span>
+          <p>+966 50 123 4567</p>
+        </div>
+        <div class="contact-item">
+          <span>📍</span>
+          <p>الرياض، المملكة العربية السعودية</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2024 TechAdvance. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- Chat Prompt Bubble -->
+    <div class="chat-prompt" id="chatPrompt">👋 هل تحتاج مساعدة؟ اسألني!</div>
+
+    <!-- LynxAI Chatbot Widget -->
+    <!--
+        HOW IT WORKS:
+        =============
+        1. This script loads the chatbot widget from your backend server
+        2. The widget creates a floating chat button in the corner
+        3. When clicked, it opens a chat window
+        4. Messages are sent to /widget/query endpoint (PUBLIC - no auth required!)
+        5. The backend uses RAG to find relevant documents and generates answers
+
+        REQUIREMENTS:
+        =============
+        - Your backend must be running on the specified data-api-url
+        - CORS must be enabled on the backend (already configured)
+        - The widget.js file must be accessible from the backend
+        - NO LOGIN REQUIRED - the widget uses a public endpoint
+
+        CONFIGURATION OPTIONS:
+        ======================
+        - data-api-url: Your backend server URL (required)
+        - data-position: bottom-right, bottom-left, top-right, top-left
+        - data-primary-color: Any hex color for the theme
+        - data-title: Title shown in the chat header
+        - data-placeholder: Input field placeholder text
+        - data-welcome-message: First message shown when chat opens
+    -->
+    <script
+      src="http://213.6.98.178:5000/api/widget/lynxai-widget.js"
+      data-api-url="http://213.6.98.178:5000/api"
+      data-position="bottom-right"
+      data-primary-color="#0ea5e9"
+      data-title="المساعد الذكي"
+      data-placeholder="اكتب سؤالك هنا..."
+      data-welcome-message="مرحباً! كيف يمكنني مساعدتك اليوم؟"
+    ></script>
+
+    <script>
+      // Hide the prompt bubble after chat is opened
+      document.addEventListener("DOMContentLoaded", function () {
+        // Hide prompt after 10 seconds anyway
+        setTimeout(function () {
+          const prompt = document.getElementById("chatPrompt");
+          if (prompt) {
+            prompt.style.opacity = "0";
+            prompt.style.transition = "opacity 0.5s";
+            setTimeout(() => (prompt.style.display = "none"), 500);
+          }
+        }, 10000);
+
+        // Hide when widget button is clicked
+        document.addEventListener("click", function (e) {
+          if (e.target.closest("#lynxai-widget-button")) {
+            const prompt = document.getElementById("chatPrompt");
+            if (prompt) prompt.style.display = "none";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,223 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: lynxai-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ucp_password}
+      POSTGRES_DB: ${POSTGRES_DB:-NexusRAG}
+      POSTGRES_HOST_AUTH_METHOD: md5
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    command: ["postgres", "-c", "password_encryption=md5"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - lynxai-network
+
+  # Qdrant Vector Database
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: lynxai-qdrant
+    ports:
+      - "6333:6333"  # REST API
+      - "6334:6334"  # gRPC API
+    volumes:
+      - qdrant_data:/qdrant/storage
+    environment:
+      - QDRANT__SERVICE__GRPC_PORT=6334
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:6333/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - lynxai-network
+
+  # Backend (Flask API)
+  backend:
+    build:
+      context: ./CoreKnowledgeBase
+      dockerfile: Dockerfile
+    container_name: lynxai-backend
+    environment:
+      # Database Configuration
+      POSTGRES_CONNECTION_STRING: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-ucp_password}@postgres:5432/${POSTGRES_DB:-NexusRAG}
+
+      # Qdrant Configuration (using local container)
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_API_KEY: ${QDRANT_API_KEY}
+      CURRENT_DATABASE: qdrant
+
+      # API Keys from .env file
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      PINECONE_API_KEY: ${PINECONE_API_KEY}
+      PINECONE_INDEX: ${PINECONE_INDEX}
+      NOTION_API_KEY: ${NOTION_API_KEY}
+      SERPER_API_KEY: ${SERPER_API_KEY}
+
+      # Embedding Provider
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-gemini}
+
+      # Azure Configuration
+      AZURE_ADX_CLUSTER_URI: ${AZURE_ADX_CLUSTER_URI}
+      AZURE_ADX_INGEST_URI: ${AZURE_ADX_INGEST_URI}
+      AZURE_ADX_DATABASE: ${AZURE_ADX_DATABASE}
+      AZURE_ADX_TABLE: ${AZURE_ADX_TABLE}
+      AZURE_STORAGE_ACCOUNT_NAME: ${AZURE_STORAGE_ACCOUNT_NAME}
+      AZURE_STORAGE_ACCOUNT_KEY: ${AZURE_STORAGE_ACCOUNT_KEY}
+      AZURE_STORAGE_CONTAINER_NAME: ${AZURE_STORAGE_CONTAINER_NAME}
+
+      # JWT Configuration
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      JWT_ACCESS_TOKEN_EXPIRES_MINUTES: ${JWT_ACCESS_TOKEN_EXPIRES_MINUTES:-30}
+      JWT_REFRESH_TOKEN_EXPIRES_DAYS: ${JWT_REFRESH_TOKEN_EXPIRES_DAYS:-10}
+
+      # Email Configuration
+      SENDGRID_API_KEY: ${SENDGRID_API_KEY}
+      EMAIL_FROM_ADDRESS: ${EMAIL_FROM_ADDRESS}
+      EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-LynxAI}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost}
+
+      # Rate Limiting
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-100}
+      RATE_LIMIT_PER_HOUR: ${RATE_LIMIT_PER_HOUR:-1000}
+      RATE_LIMIT_PER_DAY: ${RATE_LIMIT_PER_DAY:-10000}
+
+      # RAG Configuration
+      ENHANCED_RAG_ENABLED: ${ENHANCED_RAG_ENABLED:-true}
+      HYBRID_SEARCH_ENABLED: ${HYBRID_SEARCH_ENABLED:-true}
+      RERANKING_ENABLED: ${RERANKING_ENABLED:-true}
+      DEDUPLICATION_ENABLED: ${DEDUPLICATION_ENABLED:-true}
+      EXACT_SOURCE_THRESHOLD: ${EXACT_SOURCE_THRESHOLD:-0.9}
+      DEDUPLICATION_THRESHOLD: ${DEDUPLICATION_THRESHOLD:-0.85}
+      RERANKER_MODEL: ${RERANKER_MODEL:-cross-encoder/ms-marco-MiniLM-L-12-v2}
+      RERANKER_TOP_K: ${RERANKER_TOP_K:-5}
+
+      # Features
+      REASONING_AGENT_ENABLED: ${REASONING_AGENT_ENABLED:-true}
+      WEB_SEARCH_ENABLED: ${WEB_SEARCH_ENABLED:-true}
+      SKIP_STARTUP_INGESTION: ${SKIP_STARTUP_INGESTION:-true}
+      FORCE_STARTUP_INGESTION: ${FORCE_STARTUP_INGESTION:-false}
+
+      # Admin Configuration
+      ADMIN_CONFIG_SECRET: ${ADMIN_CONFIG_SECRET}
+
+      # WhatsApp Configuration
+      WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID}
+      WHATSAPP_ACCESS_TOKEN: ${WHATSAPP_ACCESS_TOKEN}
+      WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN}
+      WHATSAPP_API_BASE_URL: ${WHATSAPP_API_BASE_URL:-https://graph.facebook.com/v22.0}
+      WHATSAPP_MESSAGE_MODE: ${WHATSAPP_MESSAGE_MODE:-direct}
+      WHATSAPP_LLM_MODE: ${WHATSAPP_LLM_MODE:-llm}
+
+      # CRM Integration
+      CRM_BASE_URL: ${CRM_BASE_URL}
+      CRM_USERNAME: ${CRM_USERNAME}
+      CRM_PASSWORD: ${CRM_PASSWORD}
+
+      # Payment Integration
+      MAMOPAY_API_KEY: ${MAMOPAY_API_KEY}
+      MAMOPAY_MERCHANT_ID: ${MAMOPAY_MERCHANT_ID}
+      MAMOPAY_RETURN_URL: ${MAMOPAY_RETURN_URL}
+
+      # Neo4j Configuration
+      NEO4J_URI: ${NEO4J_URI}
+      NEO4J_USERNAME: ${NEO4J_USERNAME}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD}
+
+      # Azure DevOps Configuration
+      AZURE_DEVOPS_ORG_URL: ${AZURE_DEVOPS_ORG_URL}
+      AZURE_DEVOPS_PAT: ${AZURE_DEVOPS_PAT}
+      AZURE_DEVOPS_PROJECTS: ${AZURE_DEVOPS_PROJECTS:-*}
+      DEVOPS_COLLECTION_NAME: ${DEVOPS_COLLECTION_NAME:-Devops}
+      DEVOPS_SYNC_ENABLED: ${DEVOPS_SYNC_ENABLED:-true}
+      DEVOPS_SYNC_SCHEDULE: ${DEVOPS_SYNC_SCHEDULE:-0 2 * * *}
+      DEVOPS_INCREMENTAL_SYNC: ${DEVOPS_INCREMENTAL_SYNC:-true}
+      DEVOPS_FETCH_PIPELINES: ${DEVOPS_FETCH_PIPELINES:-true}
+      DEVOPS_FETCH_TEST_RESULTS: ${DEVOPS_FETCH_TEST_RESULTS:-false}
+      AZURE_DEVOPS_RATE_LIMIT: ${AZURE_DEVOPS_RATE_LIMIT:-400}
+
+      # Flask Configuration
+      FLASK_APP: scripts/app_modular.py
+      PORT: 5000
+      PYTHONUNBUFFERED: 1
+      PYTHONPATH: /app
+    ports:
+      - "5000:5000"
+    volumes:
+      - backend_data:/app/data
+      - backend_logs:/app/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    networks:
+      - lynxai-network
+
+  # Frontend (Next.js)
+  frontend:
+    build:
+      context: ./Enhanced-Frontend/AtsCore
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000}
+    container_name: lynxai-frontend
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000}
+      NODE_ENV: production
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:80/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    networks:
+      - lynxai-network
+
+# Named volumes for data persistence on Windows Server
+# Data will be stored in C:\LynxAI\volumes\ as specified in .env
+volumes:
+  postgres_data:
+    driver: local
+
+  qdrant_data:
+    driver: local
+
+  backend_data:
+    driver: local
+
+  backend_logs:
+    driver: local
+
+# Network for inter-service communication
+networks:
+  lynxai-network:
+    driver: bridge

@@ -2,7 +2,8 @@
 // You can change the API_BASE_URL in .env.local file
 
 export const API_CONFIG = {
-  BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:5000",
+  BASE_URL: "/api",
+
   ENDPOINTS: {
     // Auth endpoints
     AUTH_REGISTER: "/auth/register",
